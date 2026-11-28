@@ -167,7 +167,7 @@
     const reviewed = reviewedProfiles.get(odiId);
     const art = reviewed
       ? reviewedPortrait(reviewed)
-      : `<figure class="portrait"><div class="portrait-window"><img src="${portrait}" width="533" height="800" alt="Оди, светловолосый воин, улыбается. Авторская иллюстрация Ри Гувы."></div><figcaption>Оди · авторская иллюстрация</figcaption></figure>`;
+      : `<figure class="portrait"><div class="portrait-window"><img src="${portrait}" width="533" height="800" alt="Оди, светловолосый воин, улыбается. Авторская иллюстрация Ри Гувы."></div></figure>`;
     return frame(
       art,
       odiText(part),
@@ -177,7 +177,7 @@
   function reviewedPortrait({name, portrait: image}) {
     const small = new URL(`${image}-480.webp`, characterArtRoot);
     const large = new URL(`${image}-800.webp`, characterArtRoot);
-    return `<figure class="portrait"><img class="portrait-art" sizes="${portraitSizes}" srcset="${small} 480w, ${large} 800w" src="${small}" width="800" height="1200" decoding="async" alt="${safe(name)}. Портрет цветным карандашом."><figcaption>${safe(name)} · иллюстрация к «Шерке»</figcaption></figure>`;
+    return `<figure class="portrait"><img class="portrait-art" sizes="${portraitSizes}" srcset="${small} 480w, ${large} 800w" src="${small}" width="800" height="1200" decoding="async" alt="${safe(name)}. Портрет цветным карандашом."></figure>`;
   }
 
   function reviewedDescription(paragraphs) {
@@ -224,7 +224,7 @@
     const small = new URL(`${image}-640.webp`, portraitRoot).href;
     const large = new URL(`${image}-1024.webp`, portraitRoot).href;
     spread.innerHTML = frame(
-      `<figure class="portrait"><img class="portrait-art" sizes="${portraitSizes}" srcset="${small} 640w, ${large} 1024w" src="${small}" width="1024" height="1536" decoding="async" alt="${safe(name)}. Иллюстрация для сайта."><figcaption>${safe(name)} · иллюстрация для сайта</figcaption></figure>`,
+      `<figure class="portrait"><img class="portrait-art" sizes="${portraitSizes}" srcset="${small} 640w, ${large} 1024w" src="${small}" width="1024" height="1536" decoding="async" alt="${safe(name)}. Иллюстрация для сайта."></figure>`,
       `${tag('Из памятки автора')}${heading(safe(name))}<div class="biography character-bio"><p>${safe(description)}</p></div>`,
       'photo-leaf'
     );
