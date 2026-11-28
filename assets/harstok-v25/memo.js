@@ -1,4 +1,4 @@
-// Памятка по персонажам «Шерки». 99 записей из авторского DOCX.
+// Памятка по персонажам «Шерки» и дополнения из иллюстрированных разворотов.
 window.HarstokMemo = [
   {"id":"entry-001","name":"Агу́ст Во́нта","description":"приемный отец Аркина и Анцеля, преступник с большой армией.","kind":"character"},
   {"id":"entry-002","name":"А́лика","description":"сестра Митры.","kind":"character"},
@@ -50,8 +50,10 @@ window.HarstokMemo = [
   {"id":"entry-048","name":"Летни́ца","description":"небольшой город в Тарте.","kind":"place"},
   {"id":"entry-049","name":"Лие́на","description":"солдат из Йоса.","kind":"character"},
   {"id":"entry-050","name":"Ли́ррия","description":"младшая сестра Аркина и Анцеля.","kind":"character"},
+  {"id":"entry-100","name":"Лорд Тинг","description":"муж леди Мэриэтты, брат Эйры.","kind":"character"},
   {"id":"entry-051","name":"Луи́ Вену́","description":"контрабандист из Ленуйи","kind":"character"},
   {"id":"entry-052","name":"Мака́рта","description":"аналог современных шахмат","kind":"term"},
+  {"id":"entry-101","name":"Мама Митры","description":"на портрете у неё каштановые волосы и платье с вышивкой.","kind":"character"},
   {"id":"entry-053","name":"Маритт","description":"супруг Лиррии и близкий друг братьев","kind":"character"},
   {"id":"entry-054","name":"Маррт","description":"лорд из Кейлин-Горда. Женат на Рамаре Рош.","kind":"character"},
   {"id":"entry-055","name":"Мати́льяс","description":"кузнец из столицы, давший Митре список преступников.","kind":"character"},
@@ -68,6 +70,7 @@ window.HarstokMemo = [
   {"id":"entry-066","name":"Ра́йзер","description":"лорд из Юшена.","kind":"character"},
   {"id":"entry-067","name":"Райо́лла","description":"деревня рядом с Дарнагаром, тайное место Аркина и Анцеля.","kind":"place"},
   {"id":"entry-068","name":"Рама́ра","description":"знакомая из детства Митры, сестра Килтена.","kind":"character"},
+  {"id":"entry-102","name":"Рея","description":"на портрете держит деревянную миску.","kind":"character"},
   {"id":"entry-069","name":"Роддэ́","description":"старый лорд из Кейлин-Горда.","kind":"character"},
   {"id":"entry-070","name":"Ро́кша","description":"деревня в Юшене.","kind":"place"},
   {"id":"entry-071","name":"Ро́ми","description":"личный слуга Руолана Тинга.","kind":"character"},

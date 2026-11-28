@@ -34,15 +34,18 @@
   const assetRoot = new URL('../', document.currentScript.src);
   const portrait = new URL('bonus/odi-author.jpg', assetRoot).href;
   const portraitRoot = new URL('portraits/', document.currentScript.src);
+  const characterArtRoot = new URL('character-art-v1/', document.currentScript.src);
   const portraitSizes = '(max-width: 899px) 210px, min(512px, calc(50vw - 82px), max(1px, calc(66.67svh - 150px)))';
   const odiId = 'entry-060';
+  const reviewedProfiles = new Map(Object.entries(window.HarstokCharacterProfiles || {}));
   const profiles = new Map([
     ['entry-030', {image: 'gonnik'}],
     ['entry-039', {image: 'kian'}],
     ['entry-057', {image: 'mitra'}],
     [odiId, {}],
     ['entry-073', {image: 'ruolan'}],
-    ['entry-096', {image: 'yunsu'}]
+    ['entry-096', {image: 'yunsu'}],
+    ...reviewedProfiles
   ]);
   const portraitEntries = entries.filter(({id}) => profiles.has(id));
   const profileIdFor = (id) => id === 'entry-088' ? 'entry-057' : id;
@@ -50,7 +53,7 @@
   const safe = (text) => String(text).replace(/[&<>"']/gu, (char) => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
   const ornament = '<span aria-hidden="true">◇</span>';
   const folio = (side, inner, extra = '') => `<div class="folio folio-${side} ${extra}"><div class="leaf-inner">${inner}</div></div>`;
-  const frame = (left, right, leftClass) => folio('left', left, leftClass) + folio('right', right);
+  const frame = (left, right, leftClass, rightClass) => folio('left', left, leftClass) + folio('right', right, rightClass);
   const tag = (text) => `<p class="eyebrow ink-eyebrow">${text}</p>`;
   const heading = (text) => `<h1 tabindex="-1" id="view-title">${text}</h1>`;
   let view = 'contents';
@@ -103,8 +106,9 @@
   function indexCache(kind, term) {
     const key = `${kind}:${term}`;
     if (!cache || cache.key !== key) {
-      const list = entries.filter(({kind: category, name, description}) =>
-        (kind === 'contents' || category === kind) && (!term || normalize(name + ' ' + description).includes(term)));
+      const list = entries.filter(({id, kind: category, name, description}) =>
+        (kind === 'contents' || category === kind) &&
+        (!term || normalize(`${name} ${description} ${reviewedProfiles.get(id)?.name || ''}`).includes(term)));
       const spreads = paginate(list, readMetrics());
       if (kind === 'contents' && !term) {
         probe.innerHTML = folio('right', odiText('full'));
@@ -160,11 +164,34 @@
       ${part !== 'start' ? `<a class="source-link" href="${portrait}" download="Оди · авторская карточка.jpg">Скачать карточку <span aria-hidden="true">↓</span></a>` : ''}`;
   }
   function odi(part) {
+    const reviewed = reviewedProfiles.get(odiId);
+    const art = reviewed
+      ? reviewedPortrait(reviewed)
+      : `<figure class="portrait"><div class="portrait-window"><img src="${portrait}" width="533" height="800" alt="Оди, светловолосый воин, улыбается. Авторская иллюстрация Ри Гувы."></div><figcaption>Оди · авторская иллюстрация</figcaption></figure>`;
     return frame(
-      `<figure class="portrait"><div class="portrait-window"><img src="${portrait}" width="533" height="800" alt="Оди, светловолосый воин, улыбается. Авторская иллюстрация Ри Гувы."></div><figcaption>Оди · авторская иллюстрация</figcaption></figure>`,
+      art,
       odiText(part),
       'photo-leaf'
     );
+  }
+  function reviewedPortrait({name, portrait: image}) {
+    const small = new URL(`${image}-480.webp`, characterArtRoot);
+    const large = new URL(`${image}-800.webp`, characterArtRoot);
+    return `<figure class="portrait"><img class="portrait-art" sizes="${portraitSizes}" srcset="${small} 480w, ${large} 800w" src="${small}" width="800" height="1200" decoding="async" alt="${safe(name)}. Портрет цветным карандашом."><figcaption>${safe(name)} · иллюстрация к «Шерке»</figcaption></figure>`;
+  }
+
+  function reviewedDescription(paragraphs) {
+    return paragraphs.map(({lead, text}) =>
+      `<p>${lead ? `<strong>${safe(lead)}</strong>` : ''}${safe(text)}</p>`).join('');
+  }
+
+  function reviewedFigures(figures, name) {
+    if (!figures.length) return '';
+    return `<div class="profile-figures">${figures.map(({image, caption, width, height}) => {
+      const small = new URL(`${image}-180.webp`, characterArtRoot);
+      const large = new URL(`${image}-360.webp`, characterArtRoot);
+      return `<figure class="profile-figure"><img src="${small}" srcset="${small} 180w, ${large} 360w" sizes="(max-width: 899px) 100px, 120px" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${safe(name)}, ${safe(caption.toLocaleLowerCase('ru'))}, в полный рост"><figcaption>${safe(caption)}</figcaption></figure>`;
+    }).join('')}</div>`;
   }
   function profileOverflows(container) {
     if (!desktop.matches) return false;
@@ -176,20 +203,31 @@
   function drawProfile({profile, part = 'full'}) {
     spread.dataset.view = 'profile';
     spread.dataset.profileId = profile;
-    if (profile !== odiId) {
-      const {name, description} = entries.find((entry) => entry.id === profile);
-      const {image} = profiles.get(profile);
-      const small = new URL(`${image}-640.webp`, portraitRoot).href;
-      const large = new URL(`${image}-1024.webp`, portraitRoot).href;
+    if (profile === odiId) {
+      spread.innerHTML = odi(part);
+      if (part !== 'full') spread.dataset.compact = '';
+      return;
+    }
+    const reviewed = reviewedProfiles.get(profile);
+    if (reviewed) {
+      const {name, eyebrow, paragraphs, figures} = reviewed;
       spread.innerHTML = frame(
-        `<figure class="portrait"><img class="portrait-art" sizes="${portraitSizes}" srcset="${small} 640w, ${large} 1024w" src="${small}" width="1024" height="1536" decoding="async" alt="${safe(name)}. Иллюстрация для сайта."><figcaption>${safe(name)} · иллюстрация для сайта</figcaption></figure>`,
-        `${tag('Из памятки автора')}${heading(safe(name))}<div class="biography character-bio"><p>${safe(description)}</p></div>`,
-        'photo-leaf'
+        reviewedPortrait(reviewed),
+        `${tag(safe(eyebrow))}${heading(safe(name))}<div class="biography">${reviewedDescription(paragraphs)}</div>${reviewedFigures(figures, name)}`,
+        'photo-leaf',
+        'reviewed-character-leaf'
       );
       return;
     }
-    spread.innerHTML = odi(part);
-    if (part !== 'full') spread.dataset.compact = '';
+    const {name, description} = entries.find((entry) => entry.id === profile);
+    const {image} = profiles.get(profile);
+    const small = new URL(`${image}-640.webp`, portraitRoot).href;
+    const large = new URL(`${image}-1024.webp`, portraitRoot).href;
+    spread.innerHTML = frame(
+      `<figure class="portrait"><img class="portrait-art" sizes="${portraitSizes}" srcset="${small} 640w, ${large} 1024w" src="${small}" width="1024" height="1536" decoding="async" alt="${safe(name)}. Иллюстрация для сайта."><figcaption>${safe(name)} · иллюстрация для сайта</figcaption></figure>`,
+      `${tag('Из памятки автора')}${heading(safe(name))}<div class="biography character-bio"><p>${safe(description)}</p></div>`,
+      'photo-leaf'
+    );
   }
 
   function syncPageStacks() {
