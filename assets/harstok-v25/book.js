@@ -35,12 +35,11 @@
   const portrait = new URL('bonus/odi-author.jpg', assetRoot).href;
   const portraitRoot = new URL('portraits/', document.currentScript.src);
   const characterArtRoot = new URL('character-art-v1/', document.currentScript.src);
-  const portraitSizes = '(max-width: 899px) 210px, min(512px, calc(50vw - 82px), max(1px, calc(66.67svh - 150px)))';
+  const portraitSizes = '(max-width: 899px) min(580px, calc(100vw - 35px)), min(540px, calc(50vw - 54px))';
   const odiId = 'entry-060';
   const reviewedProfiles = new Map(Object.entries(window.HarstokCharacterProfiles || {}));
   const profiles = new Map([
     ['entry-030', {image: 'gonnik'}],
-    ['entry-039', {image: 'kian'}],
     ['entry-057', {image: 'mitra'}],
     [odiId, {}],
     ['entry-073', {image: 'ruolan'}],
@@ -166,23 +165,30 @@
   function odi(part) {
     const reviewed = reviewedProfiles.get(odiId);
     const art = reviewed
-      ? reviewedPortrait(reviewed)
+      ? characterPortrait(reviewed)
       : `<figure class="portrait"><div class="portrait-window"><img src="${portrait}" width="533" height="800" alt="Оди, светловолосый воин, улыбается. Авторская иллюстрация Ри Гувы."></div></figure>`;
     return frame(
       art,
       odiText(part),
-      'photo-leaf'
+      reviewed ? 'photo-leaf profile-photo-leaf' : 'photo-leaf'
     );
   }
-  function reviewedPortrait({name, portrait: image}) {
-    const small = new URL(`${image}-480.webp`, characterArtRoot);
-    const large = new URL(`${image}-800.webp`, characterArtRoot);
-    return `<figure class="portrait"><img class="portrait-art" sizes="${portraitSizes}" srcset="${small} 480w, ${large} 800w" src="${small}" width="800" height="1200" decoding="async" alt="${safe(name)}. Портрет цветным карандашом."></figure>`;
+  function characterPortrait({name, portrait, image}) {
+    const root = portrait ? characterArtRoot : portraitRoot;
+    const [smallWidth, largeWidth] = portrait ? [480, 800] : [640, 1024];
+    const asset = portrait || image;
+    const small = new URL(`${asset}-${smallWidth}.webp`, root);
+    const large = new URL(`${asset}-${largeWidth}.webp`, root);
+    const depiction = portrait ? 'Портрет цветным карандашом.' : 'Иллюстрация для сайта.';
+    return `<figure class="portrait"><img class="portrait-art" sizes="${portraitSizes}" srcset="${small} ${smallWidth}w, ${large} ${largeWidth}w" src="${small}" width="${largeWidth}" height="${largeWidth * 1.5}" fetchpriority="high" decoding="async" alt="${safe(name)}. ${depiction}"></figure>`;
   }
 
-  function reviewedDescription(paragraphs) {
-    return paragraphs.map(({lead, text}) =>
+  function reviewedDescription(paragraphs, note) {
+    const prose = paragraphs.map(({lead, text}) =>
       `<p>${lead ? `<strong>${safe(lead)}</strong>` : ''}${safe(text)}</p>`).join('');
+    return prose + (note
+      ? `<div class="profile-note"><h2>${safe(note.heading)}</h2><p>${safe(note.text)}</p></div>`
+      : '');
   }
 
   function reviewedFigures(figures, name) {
@@ -190,7 +196,7 @@
     return `<div class="profile-figures">${figures.map(({image, caption, width, height}) => {
       const small = new URL(`${image}-180.webp`, characterArtRoot);
       const large = new URL(`${image}-360.webp`, characterArtRoot);
-      return `<figure class="profile-figure"><img src="${small}" srcset="${small} 180w, ${large} 360w" sizes="(max-width: 899px) 100px, 120px" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${safe(name)}, ${safe(caption.toLocaleLowerCase('ru'))}, в полный рост"><figcaption>${safe(caption)}</figcaption></figure>`;
+      return `<figure class="profile-figure"><img src="${small}" srcset="${small} 180w, ${large} 360w" sizes="auto, 120px" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${safe(name)}, ${safe(caption.toLocaleLowerCase('ru'))}, в полный рост"><figcaption>${safe(caption)}</figcaption></figure>`;
     }).join('')}</div>`;
   }
   function profileOverflows(container) {
@@ -210,23 +216,21 @@
     }
     const reviewed = reviewedProfiles.get(profile);
     if (reviewed) {
-      const {name, eyebrow, paragraphs, figures} = reviewed;
+      const {name, eyebrow, paragraphs, note, figures} = reviewed;
       spread.innerHTML = frame(
-        reviewedPortrait(reviewed),
-        `${tag(safe(eyebrow))}${heading(safe(name))}<div class="biography">${reviewedDescription(paragraphs)}</div>${reviewedFigures(figures, name)}`,
-        'photo-leaf',
+        characterPortrait(reviewed),
+        `${eyebrow ? tag(safe(eyebrow)) : ''}${heading(safe(name))}<div class="profile-body"><div class="biography">${reviewedDescription(paragraphs, note)}</div>${reviewedFigures(figures, name)}</div>`,
+        'photo-leaf profile-photo-leaf',
         'reviewed-character-leaf'
       );
       return;
     }
     const {name, description} = entries.find((entry) => entry.id === profile);
     const {image} = profiles.get(profile);
-    const small = new URL(`${image}-640.webp`, portraitRoot).href;
-    const large = new URL(`${image}-1024.webp`, portraitRoot).href;
     spread.innerHTML = frame(
-      `<figure class="portrait"><img class="portrait-art" sizes="${portraitSizes}" srcset="${small} 640w, ${large} 1024w" src="${small}" width="1024" height="1536" decoding="async" alt="${safe(name)}. Иллюстрация для сайта."></figure>`,
+      characterPortrait({name, image}),
       `${tag('Из памятки автора')}${heading(safe(name))}<div class="biography character-bio"><p>${safe(description)}</p></div>`,
-      'photo-leaf'
+      'photo-leaf profile-photo-leaf'
     );
   }
 
@@ -293,16 +297,21 @@
     const front = animate ? spread.querySelector(`.folio-${from}`) : null;
     const stationary = animate ? spread.querySelector(`.folio-${to}`) : null;
     const width = front?.getBoundingClientRect().width;
+    const previousHeight = spread.getBoundingClientRect().height;
     change();
     render({focus, holdStacks: animate && Boolean(width)});
-    if (!desktop.matches && book.getBoundingClientRect().top < 0) {
+    const current = spread.querySelector(`.folio-${to}`);
+    const heightChanged = Math.abs(previousHeight - spread.getBoundingClientRect().height) > 1;
+    const topLimit = desktop.matches ? parseFloat(getComputedStyle(scene).getPropertyValue('--site-header')) : 0;
+    if ((!desktop.matches || heightChanged) && book.getBoundingClientRect().top < topLimit) {
       book.scrollIntoView({block:'start', behavior:'instant'});
     }
-    if (!animate || !width) {
+    if (!animate || !width || heightChanged) {
+      if (heightChanged) syncPageStacks();
       onFinish?.();
       return;
     }
-    const back = spread.querySelector(`.folio-${to}`).cloneNode(true);
+    const back = current.cloneNode(true);
     const rest = document.createElement('div');
     const sheet = document.createElement('div');
     sheet.className = `flip-sheet${direction < 0 ? ' backwards' : ''}`;
@@ -580,7 +589,7 @@
       draw({keepEntry:spread.querySelector('[data-entry]')?.dataset.entry, keepProfile:spread.dataset.profileId});
     }, 90);
   }
-  new ResizeObserver(resize).observe(desktop.matches ? book : probe);
+  new ResizeObserver(resize).observe(probe);
   desktop.addEventListener('change', resize);
   document.fonts.addEventListener('loadingdone', resize);
   // The host site's deferred scene scripts have finished shaping the lake
