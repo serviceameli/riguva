@@ -28,14 +28,14 @@
   const probe = $('#probe');
   const status = $('#page-status');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const desktop = matchMedia('(min-width: 900px)');
+  const twoPage = matchMedia('(min-width: 700px)');
   const motion = () => !reduced.matches && !(host && document.body.classList.contains('still'));
   const categories = {contents: 'Герои и места', character: 'Персонажи', place: 'Места', term: 'Понятия'};
   const assetRoot = new URL('../', document.currentScript.src);
   const portrait = new URL('bonus/odi-author.jpg', assetRoot).href;
   const portraitRoot = new URL('portraits/', document.currentScript.src);
   const characterArtRoot = new URL('character-art-v1/', document.currentScript.src);
-  const portraitSizes = '(max-width: 899px) min(580px, calc(100vw - 35px)), min(540px, calc(50vw - 54px))';
+  const portraitSizes = '(width < 700px) min(580px, calc(100vw - 35px)), min(540px, calc((100vw - clamp(40px, 7vw, 108px)) / 2))';
   const odiId = 'entry-060';
   const reviewedProfiles = new Map(Object.entries(window.HarstokCharacterProfiles || {}));
   const profiles = new Map([
@@ -110,14 +110,11 @@
         (!term || normalize(`${name} ${description} ${reviewedProfiles.get(id)?.name || ''}`).includes(term)));
       const spreads = paginate(list, readMetrics());
       if (kind === 'contents' && !term) {
-        probe.innerHTML = folio('right', odiText('full'));
-        probe.firstElementChild.dataset.faceView = 'profile';
-        const splitOdi = profileOverflows(probe);
-        probe.replaceChildren();
         for (const {id} of portraitEntries) {
-          if (id === odiId && splitOdi) spreads.push({profile: id, part: 'start'}, {profile: id, part: 'end'});
+          if (twoPage.matches) spreads.push(...paginateProfile(id));
           else spreads.push({profile: id});
         }
+        probe.replaceChildren();
       }
       cache = {key, count: list.length, spreads};
     }
@@ -129,8 +126,8 @@
     const title = term ? 'Поиск по книге' : categories[kind];
     total = spreads.length;
     if (keepProfile || keepEntry) {
-      const found = spreads.findIndex(({profile, left, right}) => profile
-        ? profile === keepProfile
+      const found = spreads.findLastIndex(({profile, start = 0, left, right}) => profile
+        ? profile === keepProfile?.id && start <= keepProfile.start
         : [...left, ...right].some(([, list]) => list.some((entry) => entry.id === keepEntry)));
       if (found >= 0) page = found;
     }
@@ -199,16 +196,55 @@
       return `<figure class="profile-figure"><img src="${small}" srcset="${small} 180w, ${large} 360w" sizes="auto, 120px" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${safe(name)}, ${safe(caption.toLocaleLowerCase('ru'))}, в полный рост"><figcaption>${safe(caption)}</figcaption></figure>`;
     }).join('')}</div>`;
   }
-  function profileOverflows(container) {
-    if (!desktop.matches) return false;
-    const leaf = container.querySelector('.folio-right');
+  function fitsProfile(markup, classes = '') {
+    probe.innerHTML = folio('right', markup, classes);
+    const leaf = probe.firstElementChild;
+    leaf.dataset.faceView = 'profile';
     const style = getComputedStyle(leaf);
-    return leaf.querySelector('.leaf-inner').getBoundingClientRect().height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) > leaf.clientHeight - 1;
+    const content = leaf.querySelector('.leaf-inner').getBoundingClientRect();
+    return content.bottom <= leaf.getBoundingClientRect().bottom - parseFloat(style.paddingBottom) - 2;
   }
 
-  function drawProfile({profile, part = 'full'}) {
+  function reviewedText(reviewed, {start = 0, end = Infinity, measuring = false} = {}) {
+    const {name, eyebrow, paragraphs, note, figures} = reviewed;
+    const label = start ? 'Продолжение' : eyebrow;
+    const text = reviewedDescription(paragraphs.slice(start, end), end > paragraphs.length && note);
+    // The rail reserves the same width in the measuring leaf without fetching art.
+    const rail = !start && figures.length
+      ? (measuring ? '<div class="profile-figures"></div>' : reviewedFigures(figures, name))
+      : '';
+    return `${label ? tag(safe(label)) : ''}${heading(safe(name))}<div class="profile-body"><div class="biography">${text}</div>${rail}</div>`;
+  }
+
+  function paginateProfile(profile) {
+    if (profile === odiId) {
+      return fitsProfile(odiText('full'))
+        ? [{profile}]
+        : [{profile, part: 'start'}, {profile, part: 'end', start: 1}];
+    }
+    const reviewed = reviewedProfiles.get(profile);
+    if (!reviewed) return [{profile}];
+
+    const parts = [];
+    const last = reviewed.paragraphs.length + Number(Boolean(reviewed.note));
+    const fits = (start, end) => fitsProfile(reviewedText(reviewed, {start, end, measuring: true}), 'reviewed-character-leaf');
+    for (let start = 0; start < last;) {
+      let end = last;
+      while (end > start + 1 && !fits(start, end)) {
+        end -= 1;
+      }
+      // Keep the closing note with the preceding paragraph when they can share a continuation.
+      if (reviewed.note && end === last - 1 && end > start + 1 && fits(end - 1, last)) end -= 1;
+      parts.push({profile, start, end});
+      start = end;
+    }
+    return parts;
+  }
+
+  function drawProfile({profile, part = 'full', start = 0, end}) {
     spread.dataset.view = 'profile';
     spread.dataset.profileId = profile;
+    spread.dataset.profileStart = start;
     if (profile === odiId) {
       spread.innerHTML = odi(part);
       if (part !== 'full') spread.dataset.compact = '';
@@ -216,10 +252,9 @@
     }
     const reviewed = reviewedProfiles.get(profile);
     if (reviewed) {
-      const {name, eyebrow, paragraphs, note, figures} = reviewed;
       spread.innerHTML = frame(
         characterPortrait(reviewed),
-        `${eyebrow ? tag(safe(eyebrow)) : ''}${heading(safe(name))}<div class="profile-body"><div class="biography">${reviewedDescription(paragraphs, note)}</div>${reviewedFigures(figures, name)}</div>`,
+        reviewedText(reviewed, {start, end}),
         'photo-leaf profile-photo-leaf',
         'reviewed-character-leaf'
       );
@@ -247,6 +282,7 @@
     spread.dataset.view = term ? 'search' : view;
     delete spread.dataset.compact;
     delete spread.dataset.profileId;
+    delete spread.dataset.profileStart;
     drawIndex(view, term, keepEntry, keepProfile);
     const wear = ['handled', 'crease', 'stained', ''];
     for (const [side, leaf] of Array.from(spread.children).entries()) {
@@ -287,9 +323,20 @@
     turning = null;
     syncPageStacks();
   }
+  function alignReader() {
+    if (!host || !twoPage.matches) return;
+    const header = document.querySelector('.header');
+    const bounds = book.getBoundingClientRect();
+    const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+    const readerTop = book.parentElement.getBoundingClientRect().top;
+    if (readerTop < headerBottom - 1 || bounds.bottom + 8 > window.innerHeight) {
+      const offset = scene.getBoundingClientRect().top - headerBottom;
+      window.scrollBy({top:offset, behavior:'instant'});
+    }
+  }
   function withTurn(direction, change, focus, {duration, onFinish, render = draw} = {}) {
     stopTurn();
-    const animate = desktop.matches && motion();
+    const animate = twoPage.matches && motion();
     const from = direction > 0 ? 'right' : 'left';
     const to = direction > 0 ? 'left' : 'right';
     const oldView = spread.dataset.view;
@@ -302,8 +349,8 @@
     render({focus, holdStacks: animate && Boolean(width)});
     const current = spread.querySelector(`.folio-${to}`);
     const heightChanged = Math.abs(previousHeight - spread.getBoundingClientRect().height) > 1;
-    const topLimit = desktop.matches ? parseFloat(getComputedStyle(scene).getPropertyValue('--site-header')) : 0;
-    if ((!desktop.matches || heightChanged) && book.getBoundingClientRect().top < topLimit) {
+    if (twoPage.matches) alignReader();
+    else if (book.getBoundingClientRect().top < 0) {
       book.scrollIntoView({block:'start', behavior:'instant'});
     }
     if (!animate || !width || heightChanged) {
@@ -368,6 +415,7 @@
     spread.dataset.view = 'endpapers';
     delete spread.dataset.compact;
     delete spread.dataset.profileId;
+    delete spread.dataset.profileStart;
     spread.innerHTML = folio('left', '', 'pasted-endpaper') + folio('right', '', 'free-endpaper');
   }
   function finishClosing() {
@@ -448,6 +496,7 @@
     scene.dataset.mode = 'reader';
     // Measure the visible, closed book before rotating its cover.
     book.getBoundingClientRect();
+    alignReader();
     openBook();
   }
   function alignEntryCover() {
@@ -469,7 +518,7 @@
     (arrivedAtShelf ? entry : hallEntry).focus({preventScroll:true});
   }
   function moveHallCamera(mode) {
-    if (host && desktop.matches) {
+    if (host && twoPage.matches) {
       const header = document.querySelector('.header')?.getBoundingClientRect().height;
       if (Math.abs(scene.getBoundingClientRect().top - header) > 1) {
         window.RiWorlds?.navigate('bonus', {push:false,animate:false});
@@ -586,11 +635,15 @@
       metrics = cache = null;
       if (!opened || book.dataset.state !== 'open' || !book.clientWidth) return;
       stopTurn();
-      draw({keepEntry:spread.querySelector('[data-entry]')?.dataset.entry, keepProfile:spread.dataset.profileId});
+      const keepProfile = spread.dataset.profileId
+        ? {id:spread.dataset.profileId, start:Number(spread.dataset.profileStart)}
+        : null;
+      draw({focus:spread.contains(dom.activeElement), keepEntry:spread.querySelector('[data-entry]')?.dataset.entry, keepProfile});
+      alignReader();
     }, 90);
   }
   new ResizeObserver(resize).observe(probe);
-  desktop.addEventListener('change', resize);
+  twoPage.addEventListener('change', resize);
   document.fonts.addEventListener('loadingdone', resize);
   // The host site's deferred scene scripts have finished shaping the lake
   // above the book. Place this initial route after those layout changes.

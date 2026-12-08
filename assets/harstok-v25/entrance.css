@@ -234,7 +234,7 @@
   --callout-left:clamp(18px,8cqw,130px);
   --callout-top:clamp(100px,30cqh,228px);
   --callout-arrow-x:clamp(96px,12cqw,176px);
-  --callout-arrow-y:34px;
+  --callout-arrow-y:96px;
   --callout-tip-x:calc(var(--entry-left) - max(48px,var(--entry-depth)) * .5 - clamp(10px,1cqw,16px));
   --callout-tip-y:calc(var(--entry-top) - var(--entry-height) * .41);
   position:absolute;
@@ -359,20 +359,36 @@
   top:calc(50% - var(--entry-center-y) + var(--callout-top));
   left:calc(50% - var(--entry-left) + var(--callout-left));
   display:grid;
-  align-content:center;
-  min-height:44px;
+  justify-items:start;
+  gap:5px;
   padding:0 4px;
-  white-space:nowrap;
   color:#dfd1b5;
-  font:400 clamp(19px,2.2cqw,31px)/1.15 var(--display);
+  text-align:left;
   text-shadow:0 1px 4px #050403,0 1px 9px #050403,0 0 16px #050403;
 }
+.shelf-book-title{
+  display:grid;
+  align-items:center;
+  min-height:44px;
+  border-bottom:1px solid transparent;
+  white-space:nowrap;
+  font:400 clamp(23px,2.2cqw,31px)/1.15 var(--display);
+}
+.shelf-book-note{
+  display:grid;
+  gap:2px;
+  color:#c9baa0;
+  white-space:nowrap;
+  font:400 clamp(12px,1.06cqw,15px)/1.35 var(--ui);
+}
+.shelf-book-note strong{color:#e8dcc4;font-weight:500}
 @media(min-width:900px) and (min-aspect-ratio:4/3){
   .library-entry{
     --callout-left:clamp(120px,17cqw,272px);
-    --callout-arrow-x:clamp(146px,14cqw,212px);
+    --callout-arrow-x:clamp(174px,15.4cqw,224px);
+    --callout-arrow-y:34px;
   }
-  .shelf-book-label{font-size:clamp(29px,2.72cqw,40px)}
+  .shelf-book-title{font-size:clamp(29px,2.72cqw,40px)}
 }
 .shelf-book-label .shelf-book-arrow{
   --arrow-start-x:min(var(--callout-arrow-x),calc(var(--callout-tip-x) - var(--callout-left) - 34px));
@@ -400,12 +416,9 @@
   .entry-book-solid{transition:translate .22s ease-out}
   .harstok-scene[data-mode=entrance] .library-entry:hover .entry-book-solid{translate:-5px -2px}
 }
-.library-entry:is(:hover,:focus-visible) .shelf-book-label{color:#fff3d9}
+.library-entry:is(:hover,:focus-visible) .shelf-book-title{color:#fff3d9}
 .library-entry:focus-visible{outline:none}
-.library-entry:focus-visible .shelf-book-label{
-  outline:1px solid #cfbf99;
-  outline-offset:2px;
-}
+.library-entry:focus-visible .shelf-book-title{border-bottom-color:#c7ab7c}
 .harstok-scene:is([data-mode=entering],[data-mode=returning]) .entry-book-object{
   animation:harstok-enter-book var(--entry-duration) cubic-bezier(.42,.08,.28,.99) both;
 }

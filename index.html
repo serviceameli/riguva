@@ -190,7 +190,7 @@ body.cinema.two-worlds[data-world="shatserak"] #bonus .journey-next[data-atmo-wo
 <script defer src="assets/harstok-v25/pagination.js"></script>
 <script defer src="assets/harstok-v25/page-curl.js"></script>
 <script defer src="assets/harstok-v25/character-profiles.js?v=129"></script>
-<script defer src="assets/harstok-v25/book.js?v=129"></script>
+<script defer src="assets/harstok-v25/book.js?v=130"></script>
   <link rel="stylesheet" href="shatserak-qa-v117.css?v=117">
   <link rel="stylesheet" href="ri-dry-brush-v02.css">
 </head>
@@ -265,7 +265,7 @@ body.cinema.two-worlds[data-world="shatserak"] #bonus .journey-next[data-atmo-wo
 <div class="qa-bonus-entry"><a href="#author-qa">Ри отвечает <span><svg class="ri-arrow-icon-v109" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></div></div>
       <div class="bonus-panel" id="bonus-panel-shatserak" role="group" aria-label="Библиотека героев Шацерака" hidden>
 
-        <harstok-library><template shadowrootmode="open"><link rel="stylesheet" href="assets/harstok-v25/book.css?v=129"><link rel="stylesheet" href="assets/harstok-v25/entrance.css?v=126"><main class="harstok-scene" data-mode="hall" aria-label="Библиотека Харстока">
+        <harstok-library><template shadowrootmode="open"><link rel="stylesheet" href="assets/harstok-v25/book.css?v=131"><link rel="stylesheet" href="assets/harstok-v25/entrance.css?v=127"><main class="harstok-scene" data-mode="hall" aria-label="Библиотека Харстока">
     <div class="room-view" aria-hidden="true">
       <div class="room-canvas">
         <img class="room-photo" src="assets/harstok-v25/harstok-shelf.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="">
@@ -294,7 +294,7 @@ body.cinema.two-worlds[data-world="shatserak"] #bonus .journey-next[data-atmo-wo
       </div>
     </div>
     <div class="harstok-entrance" id="library-shelf" inert>
-      <button type="button" class="library-entry" id="library-entry" aria-controls="book" aria-expanded="false">
+      <button type="button" class="library-entry" id="library-entry" aria-labelledby="shelf-book-title" aria-describedby="shelf-book-note" aria-controls="book" aria-expanded="false">
         <span class="entry-artwork" aria-hidden="true">
           <span class="entry-book-object">
             <span class="entry-book-solid">
@@ -315,7 +315,12 @@ body.cinema.two-worlds[data-world="shatserak"] #bonus .journey-next[data-atmo-wo
             </span>
           </span>
         </span>
-        <span class="shelf-book-label">Открыть книгу
+        <span class="shelf-book-label">
+          <span class="shelf-book-title" id="shelf-book-title">Открыть книгу</span>
+          <span class="shelf-book-note" id="shelf-book-note">
+            <strong>Читать после «Шерки»</strong>
+            <span>Спойлеры к обеим книгам.</span>
+          </span>
           <svg class="shelf-book-arrow" viewBox="0 0 320 112" preserveAspectRatio="none" aria-hidden="true">
             <path d="M3 7C18 49 72 89 154 103C209 112 258 102 298 98" vector-effect="non-scaling-stroke"/>
             <path class="shelf-arrow-flourish" d="M3 7C6 18 22 22 29 13C34 6 26 2 23 8M22 45C31 54 42 60 54 65" vector-effect="non-scaling-stroke"/>
@@ -328,7 +333,6 @@ body.cinema.two-worlds[data-world="shatserak"] #bonus .journey-next[data-atmo-wo
     <div class="shell">
       <div class="before" id="before">
         <p class="eyebrow scene-label">Библиотека Харстока</p>
-        <p class="warning" id="warning"><strong>Открывать после «Шерки»</strong><span>Спойлеры к обеим книгам</span></p>
       </div>
       <div class="workspace" id="workspace" hidden>
         <nav class="controls" aria-label="Указатель книги">
@@ -353,7 +357,7 @@ body.cinema.two-worlds[data-world="shatserak"] #bonus .journey-next[data-atmo-wo
         <div class="page-stack page-stack-right" aria-hidden="true"></div>
         <div class="spread" id="spread" inert aria-hidden="true"></div>
         <div class="lid" id="lid">
-          <button class="cover" id="cover" type="button" aria-describedby="warning">
+          <button class="cover" id="cover" type="button">
             <img class="cover-photo" src="assets/shatserak-v96/cover-texture.webp" width="384" height="576" alt="" loading="lazy" decoding="async">
             <span class="cover-type">
               <span class="leather-crest" aria-hidden="true"></span>
