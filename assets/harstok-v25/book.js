@@ -205,12 +205,12 @@
     return content.bottom <= leaf.getBoundingClientRect().bottom - parseFloat(style.paddingBottom) - 2;
   }
 
-  function reviewedText(reviewed, {start = 0, end = Infinity, measuring = false} = {}) {
+  function reviewedText(reviewed, {start = 0, end = Infinity, measuring = false, figuresOnPortrait = false} = {}) {
     const {name, eyebrow, paragraphs, note, figures} = reviewed;
     const label = start ? 'Продолжение' : eyebrow;
     const text = reviewedDescription(paragraphs.slice(start, end), end > paragraphs.length && note);
     // The rail reserves the same width in the measuring leaf without fetching art.
-    const rail = !start && figures.length
+    const rail = !start && figures.length && !figuresOnPortrait
       ? (measuring ? '<div class="profile-figures"></div>' : reviewedFigures(figures, name))
       : '';
     return `${label ? tag(safe(label)) : ''}${heading(safe(name))}<div class="profile-body"><div class="biography">${text}</div>${rail}</div>`;
@@ -228,6 +228,11 @@
     const parts = [];
     const last = reviewed.paragraphs.length + Number(Boolean(reviewed.note));
     const fits = (start, end) => fitsProfile(reviewedText(reviewed, {start, end, measuring: true}), 'reviewed-character-leaf');
+    if (fits(0, last)) return [{profile}];
+    if (reviewed.figures.length > 1 && fitsProfile(
+      reviewedText(reviewed, {figuresOnPortrait: true}), 'reviewed-character-leaf profile-text-wide'
+    )) return [{profile, figuresOnPortrait: true}];
+
     for (let start = 0; start < last;) {
       let end = last;
       while (end > start + 1 && !fits(start, end)) {
@@ -241,7 +246,7 @@
     return parts;
   }
 
-  function drawProfile({profile, part = 'full', start = 0, end}) {
+  function drawProfile({profile, part = 'full', start = 0, end, figuresOnPortrait = false}) {
     spread.dataset.view = 'profile';
     spread.dataset.profileId = profile;
     spread.dataset.profileStart = start;
@@ -253,10 +258,10 @@
     const reviewed = reviewedProfiles.get(profile);
     if (reviewed) {
       spread.innerHTML = frame(
-        characterPortrait(reviewed),
-        reviewedText(reviewed, {start, end}),
-        'photo-leaf profile-photo-leaf',
-        'reviewed-character-leaf'
+        characterPortrait(reviewed) + (figuresOnPortrait ? reviewedFigures(reviewed.figures, reviewed.name) : ''),
+        reviewedText(reviewed, {start, end, figuresOnPortrait}),
+        figuresOnPortrait ? 'photo-leaf profile-photo-leaf portrait-with-figures' : 'photo-leaf profile-photo-leaf',
+        figuresOnPortrait ? 'reviewed-character-leaf profile-text-wide' : 'reviewed-character-leaf'
       );
       return;
     }
