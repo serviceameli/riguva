@@ -361,22 +361,37 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #dddc
   .profile-body .profile-figures:has(>.profile-figure+.profile-figure){height:clamp(0px,var(--figure-space),500px)}
   .profile-figure{width:100%;min-height:0;grid-template-rows:minmax(0,1fr) auto;align-content:stretch}
   .profile-figure img{width:100%;height:100%}
-  .portrait-with-figures>.leaf-inner{
-    height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(78px,23%,120px);
-  }
-  .portrait-with-figures .portrait{position:relative;inset:auto}
-  .portrait-with-figures .profile-figures{
-    min-height:0;margin:var(--pad-block) 0 var(--pad-bottom);padding-inline:8px;
-  }
-  .profile-text-wide{
+  .profile-rail-compact{
     --profile-title-size:clamp(30px,4.2svh,40px);
     padding-block-start:max(14px,var(--pad-block) - 7px);
-    padding-inline:clamp(22px,2.8vw,40px);
+    padding-inline:clamp(22px,2.5vw,36px);
   }
-  .spread[data-view=profile] .profile-text-wide h1,.profile-text-wide[data-face-view=profile] h1{margin:4px 0 10px}
-  .profile-text-wide .biography{line-height:1.34}
-  .profile-text-wide .biography>p{margin-bottom:.6em}
-  .profile-text-wide .profile-note{margin-top:.75em;padding:.5em .7em .65em}
+  .spread[data-view=profile] .profile-rail-compact h1,.profile-rail-compact[data-face-view=profile] h1{margin:4px 0 10px}
+  .profile-rail-compact .profile-body:has(.profile-figures){display:flow-root}
+  .profile-rail-compact .profile-figures:has(>.profile-figure+.profile-figure){
+    float:right;width:clamp(62px,16%,84px);height:auto;grid-template-rows:none;
+    gap:8px;margin:1px 0 8px 11px;padding-inline-start:6px;
+  }
+  .profile-rail-compact .profile-figure{grid-template-rows:auto auto}
+  .profile-rail-compact .profile-figure :is(img,.profile-figure-placeholder){
+    display:block;width:100%;height:clamp(82px,calc(var(--reader-book-height) * .21),138px);
+  }
+  .profile-rail-compact .profile-figure figcaption{padding-top:3px;font-size:10px}
+  .profile-rail-compact .biography{display:block;line-height:1.34}
+  .profile-rail-compact .biography>p{margin-bottom:.6em}
+  .profile-rail-compact .profile-note{display:flow-root;margin-top:.75em;padding:.5em .7em .65em}
+}
+@media(700px <= width < 768px){
+  .profile-rail-compact{padding-inline:19px}
+  .profile-rail-compact .profile-figures:has(>.profile-figure+.profile-figure){width:58px;margin-inline-start:8px}
+  .profile-rail-compact .profile-figure :is(img,.profile-figure-placeholder){max-height:120px}
+}
+@media(700px <= width < 740px){
+  .profile-rail-compact{padding-inline:16px}
+  .profile-rail-compact .profile-figure :is(img,.profile-figure-placeholder){max-height:100px}
+  .profile-rail-compact .biography{line-height:1.3}
+  .profile-rail-compact .biography>p{margin-bottom:.54em}
+  .profile-rail-compact .profile-note{padding-block:.4em .55em}
 }
 .flip-sheet,.turn-rest{position:absolute;pointer-events:none}
 .flip-sheet{inset:0;z-index:3;transform-style:preserve-3d}

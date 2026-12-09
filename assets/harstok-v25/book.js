@@ -188,9 +188,9 @@
       : '');
   }
 
-  function reviewedFigures(figures, name) {
-    if (!figures.length) return '';
+  function reviewedFigures(figures, name, measuring) {
     return `<div class="profile-figures">${figures.map(({image, caption, width, height}) => {
+      if (measuring) return `<figure class="profile-figure"><span class="profile-figure-placeholder"></span><figcaption>${safe(caption)}</figcaption></figure>`;
       const small = new URL(`${image}-180.webp`, characterArtRoot);
       const large = new URL(`${image}-360.webp`, characterArtRoot);
       return `<figure class="profile-figure"><img src="${small}" srcset="${small} 180w, ${large} 360w" sizes="auto, 120px" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${safe(name)}, ${safe(caption.toLocaleLowerCase('ru'))}, в полный рост"><figcaption>${safe(caption)}</figcaption></figure>`;
@@ -205,15 +205,16 @@
     return content.bottom <= leaf.getBoundingClientRect().bottom - parseFloat(style.paddingBottom) - 2;
   }
 
-  function reviewedText(reviewed, {start = 0, end = Infinity, measuring = false, figuresOnPortrait = false} = {}) {
+  function reviewedText(reviewed, {start = 0, end = Infinity, measuring = false, compactRail = false} = {}) {
     const {name, eyebrow, paragraphs, note, figures} = reviewed;
     const label = start ? 'Продолжение' : eyebrow;
     const text = reviewedDescription(paragraphs.slice(start, end), end > paragraphs.length && note);
-    // The rail reserves the same width in the measuring leaf without fetching art.
-    const rail = !start && figures.length && !figuresOnPortrait
-      ? (measuring ? '<div class="profile-figures"></div>' : reviewedFigures(figures, name))
+    // The compact rail needs caption heights as well as width to measure text wrapped around it.
+    const rail = !start && figures.length
+      ? (measuring && !compactRail ? '<div class="profile-figures"></div>' : reviewedFigures(figures, name, measuring))
       : '';
-    return `${label ? tag(safe(label)) : ''}${heading(safe(name))}<div class="profile-body"><div class="biography">${text}</div>${rail}</div>`;
+    const biography = `<div class="biography">${text}</div>`;
+    return `${label ? tag(safe(label)) : ''}${heading(safe(name))}<div class="profile-body">${compactRail ? rail + biography : biography + rail}</div>`;
   }
 
   function paginateProfile(profile) {
@@ -230,8 +231,8 @@
     const fits = (start, end) => fitsProfile(reviewedText(reviewed, {start, end, measuring: true}), 'reviewed-character-leaf');
     if (fits(0, last)) return [{profile}];
     if (reviewed.figures.length > 1 && fitsProfile(
-      reviewedText(reviewed, {figuresOnPortrait: true}), 'reviewed-character-leaf profile-text-wide'
-    )) return [{profile, figuresOnPortrait: true}];
+      reviewedText(reviewed, {compactRail: true, measuring: true}), 'reviewed-character-leaf profile-rail-compact'
+    )) return [{profile, compactRail: true}];
 
     for (let start = 0; start < last;) {
       let end = last;
@@ -246,7 +247,7 @@
     return parts;
   }
 
-  function drawProfile({profile, part = 'full', start = 0, end, figuresOnPortrait = false}) {
+  function drawProfile({profile, part = 'full', start = 0, end, compactRail = false}) {
     spread.dataset.view = 'profile';
     spread.dataset.profileId = profile;
     spread.dataset.profileStart = start;
@@ -258,10 +259,10 @@
     const reviewed = reviewedProfiles.get(profile);
     if (reviewed) {
       spread.innerHTML = frame(
-        characterPortrait(reviewed) + (figuresOnPortrait ? reviewedFigures(reviewed.figures, reviewed.name) : ''),
-        reviewedText(reviewed, {start, end, figuresOnPortrait}),
-        figuresOnPortrait ? 'photo-leaf profile-photo-leaf portrait-with-figures' : 'photo-leaf profile-photo-leaf',
-        figuresOnPortrait ? 'reviewed-character-leaf profile-text-wide' : 'reviewed-character-leaf'
+        characterPortrait(reviewed),
+        reviewedText(reviewed, {start, end, compactRail}),
+        'photo-leaf profile-photo-leaf',
+        compactRail ? 'reviewed-character-leaf profile-rail-compact' : 'reviewed-character-leaf'
       );
       return;
     }
