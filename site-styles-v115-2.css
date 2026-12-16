@@ -1830,14 +1830,39 @@ body.author-document .author-contact .footer-credit-v69 {
 }
 
 /* source: lake-pause-v70.css */
-/* Trim only the dark tail after the lake has been swallowed by the shadows. */
+/* Harstok starts to show while the last lake shadows are still moving. */
+body.cinema.two-worlds[data-world='shatserak'] #experience {
+  --lake-library-depth: clamp(200px, 20vw, 280px);
+}
+body.cinema.two-worlds[data-world='shatserak'] #experience #bonus {
+  background: linear-gradient(transparent var(--lake-library-depth), #101010 var(--lake-library-depth)) !important;
+}
 body.cinema.two-worlds[data-world='shatserak'] #night-lake.memory-chapter.s42-dream-active {
-  --s70-tail-trim: clamp(64px, 9svh, 88px);
-  height: calc(100svh - var(--s42-header) + var(--s42-run) + var(--s42-entry) - var(--s70-tail-trim));
+  --s42-run: 620px;
+  --s42-entry: 16px;
+  height: calc(100svh - var(--s42-header) + var(--s42-run) + var(--s42-entry));
+}
+body.cinema.two-worlds[data-world='shatserak'] #night-lake.s42-dream-active .s42-dream-far {
+  opacity: calc(var(--s42-far-opacity, 0) * .82);
+}
+body.cinema.two-worlds[data-world='shatserak'] #night-lake.s42-dream-active .s42-dream-middle {
+  opacity: calc(var(--s42-middle-opacity, 0) * .82);
+}
+body.cinema.two-worlds[data-world='shatserak'] #night-lake.s42-dream-active .s42-dream-near {
+  opacity: calc(var(--s42-near-opacity, 0) * .84);
+}
+body.cinema.two-worlds[data-world='shatserak'] #night-lake.s42-dream-active .s42-dream-night {
+  background: linear-gradient(180deg, transparent 4%, #05050524 28%, #050505ad 67%, #050505);
+}
+body.cinema.two-worlds[data-world='shatserak'] #night-lake.s42-dream-active + #bonus {
+  margin-top: calc(-1 * (var(--lake-library-depth) + 16px)) !important;
 }
 @media (max-width: 600px) {
+  body.cinema.two-worlds[data-world='shatserak'] #experience {
+    --lake-library-depth: clamp(152px, 42vw, 200px);
+  }
   body.cinema.two-worlds[data-world='shatserak'] #night-lake.memory-chapter.s42-dream-active {
-    --s70-tail-trim: 48px;
+    --s42-run: 500px;
   }
 }
 

@@ -43,6 +43,17 @@
   object-fit:cover;
   object-position:calc(var(--hall-crop-x) * 100%) calc(var(--hall-crop-y) * 100%);
 }
+/* The original Harstok entrance faded into view through this soft contour. */
+:host .harstok-scene:is([data-mode=hall],[data-mode=approaching],[data-mode=withdrawing]){
+  background:transparent;
+}
+:host .harstok-scene:is([data-mode=hall],[data-mode=approaching],[data-mode=withdrawing])>.hall-view,
+:host .harstok-scene:is([data-mode=hall],[data-mode=approaching],[data-mode=withdrawing])::before{
+  mask-image:url("../shatserak-v25/scene-reveal.svg"),linear-gradient(#000,#000);
+  mask-size:100% var(--lake-library-depth,200px),100% calc(100% - var(--lake-library-depth,200px) + 2px);
+  mask-position:top,bottom;
+  mask-repeat:no-repeat;
+}
 .harstok-hall{
   position:absolute;
   inset:0;
