@@ -464,14 +464,3 @@ body[data-world="shatserak"] #questions.tower-qa.tower-art-ready:not([hidden]) {
     animation-iteration-count: 1;
   }
 }
-
-#questions.tower-qa .tower-qa-contacts { display: flex; justify-content: center; margin-top: 24px; }
-#questions.tower-qa .tower-qa-contacts a {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  color: var(--tower-qa-light);
-  text-decoration: underline;
-  text-underline-offset: .27em;
-}
