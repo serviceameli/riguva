@@ -5321,6 +5321,19 @@ body.cinema.two-worlds[data-world='bw'] #bw-bonus-lamp.bw-parking-v17 .bw-switch
   transform:translate(-100%,-50%) rotate(-4deg);
 }
 body.cinema.two-worlds[data-world='bw'] #bw-bonus-lamp.bw-parking-v17 .bw-switch-arrow-mobile-v111 {display:none}
+@media(min-width:601px) and (max-width:1290px) {
+  /* The figures occupy about a quarter of each side. Keep the links in the middle. */
+  body.cinema.two-worlds[data-world='bw'] #bw-bonus-lamp.bw-parking-v17 #bw-bonus-chapters,
+  body.cinema.two-worlds[data-world='bw'] #bw-bonus-lamp.bw-parking-v17 #bw-bonus-chapters[hidden] {
+    width:calc(49% + 48px);
+  }
+  body.cinema.two-worlds[data-world='bw'] #bw-bonus-lamp.bw-parking-v17 .bw-lamp-illustration {
+    width:max(32%,400px);left:min(37.616%,calc(50% - 154.8px));
+  }
+  body.cinema.two-worlds[data-world='bw'] #bw-bonus-lamp.bw-parking-v17 {
+    --lamp-origin-y:calc(max(14.378667cqw,179.733px) - 30px);
+  }
+}
 @media(max-width:900px) {
   body.cinema.two-worlds[data-world='bw'] #bw-bonus-lamp.bw-parking-v17 .bw-switch-caption {left:calc(89% - 37px)}
 }
@@ -5336,6 +5349,10 @@ body.cinema.two-worlds[data-world='bw'] #bw-bonus-lamp.bw-parking-v17 .bw-switch
   }
   body.cinema.two-worlds[data-world='bw'] #bw-bonus-lamp.bw-parking-v17 {
     height:auto;min-height:0;--lamp-origin-y:calc(31.453333cqw - 24px);
+    /* Fit the 3:2 artwork between the switch caption and the chapter list. */
+    --bw-horde-top:calc(46.666667cqw + 10px);
+    --bw-horde-height:66.666667cqw;
+    --bw-horde-bottom:calc(var(--bw-horde-top) + var(--bw-horde-height));
   }
   body.cinema.two-worlds[data-world='bw'] #bw-bonus-lamp.bw-parking-v17 .bw-lamp-illustration {
     width:70%;left:22.91%;top:-24px;overflow:visible;
@@ -5364,12 +5381,12 @@ body.cinema.two-worlds[data-world='bw'] #bw-bonus-lamp.bw-parking-v17 .bw-switch
   body.cinema.two-worlds[data-world='bw'] #bw-bonus-lamp.bw-parking-v17 #bw-bonus-chapters,
   body.cinema.two-worlds[data-world='bw'] #bw-bonus-lamp.bw-parking-v17 #bw-bonus-chapters[hidden] {
     width:calc(100% - 40px);max-width:none;height:auto;
-    padding:calc(46.666667cqw + 24px) 0 20px;
+    padding:calc(var(--bw-horde-bottom) + 6px) 0 20px;
   }
-  /* Light becomes opaque paper below the approaching faces, keeping text clear. */
+  /* Keep the light behind the artwork until the feet reach the chapter list. */
   body.cinema.two-worlds[data-world='bw'] #bw-bonus-lamp.bw-parking-v17[data-lit='true'] #bw-bonus-chapters::before {
     content:'';position:absolute;z-index:-1;pointer-events:none;
-    top:calc(46.666667cqw);right:-20px;bottom:-20px;left:-20px;
+    top:calc(var(--bw-horde-bottom) - 18px);right:-20px;bottom:-20px;left:-20px;
     background:linear-gradient(180deg,transparent,#eeede8 20px);filter:blur(4px);
   }
   body.cinema.two-worlds[data-world='bw'] #bw-bonus-lamp.bw-parking-v17 #bw-bonus-chapters .bonus-chapter {
@@ -5388,7 +5405,7 @@ body.cinema.two-worlds[data-world='bw'] #bw-bonus-lamp.bw-parking-v17 .bw-switch
     color:#20201b;text-shadow:none;
   }
   body.cinema.two-worlds[data-world='bw'] #bw-bonus-lamp.bw-parking-v17 .p35-parking-horde {
-    top:105px;height:300px;
+    top:var(--bw-horde-top);height:var(--bw-horde-height);
   }
 }
 
