@@ -1,0 +1,1131 @@
+/* assets/fonts.css */
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../assets/font-5.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../assets/font-6.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../assets/font-7.ttf") format('truetype');
+}
+@font-face {font-family:'Cover Condensed';font-style:normal;font-weight:400;font-display:swap;src:url("../../assets/cover-condensed.ttf") format('truetype');}
+@font-face {font-family:'Cover Handwritten';font-style:normal;font-weight:400;font-display:swap;src:url("../../assets/cover-handwritten.woff2") format('woff2');}
+
+/* world-fonts.css */
+/* Distinct, locally hosted Cyrillic display faces for the two author worlds. */
+@font-face{
+ font-family:'Ri BW Brush';font-style:normal;font-weight:400;font-display:swap;
+ src:url("../../assets/fonts-worlds/BRO.otf") format('opentype');
+}
+@font-face{
+ font-family:'Ri Medieval';font-style:normal;font-weight:600;font-display:swap;
+ src:url("../../assets/fonts-worlds/CormorantUnicase-SemiBold.ttf") format('truetype');
+}
+:root{--world-bw-font:'Ri BW Brush','Cover Condensed',sans-serif;--world-shatserak-font:'Ri Medieval',Georgia,serif}
+
+/* The brush stays in large titles. Body copy and controls keep Golos Text. */
+.two-worlds .portal-city .portal-copy h2,
+.two-worlds[data-world='bw'] .hero.world-hero #hero-title,
+.two-worlds[data-world='bw'] .chapter-copy #story-title,
+.two-worlds [data-reading-world='bw'] .path-heading h3{
+ font-family:var(--world-bw-font);font-weight:400;font-style:normal;
+ text-transform:uppercase;letter-spacing:-.015em;line-height:.95;
+ -webkit-text-stroke:0;transform:rotate(-3deg);transform-origin:left center;
+}
+.two-worlds .portal-city .portal-copy h2 em,
+.two-worlds[data-world='bw'] #hero-title em,
+.two-worlds[data-world='bw'] #story-title em{
+ font-family:inherit;font-style:normal;font-weight:400;
+}
+.two-worlds .portal-city .portal-copy h2 em{margin-left:.15em}
+.two-worlds[data-world='bw'] .hero.world-hero #hero-title em{margin-left:.15em}
+
+/* Unicase capitals suggest manuscript and carved lettering without swashes. */
+.two-worlds .portal-fantasy .portal-copy h2,
+.two-worlds[data-world='shatserak'] .hero.world-hero #hero-title,
+.two-worlds[data-world='shatserak'] .chapter-copy #story-title,
+.two-worlds [data-reading-world='shatserak'] .path-heading h3{
+ font-family:var(--world-shatserak-font);font-weight:600;font-style:normal;
+ letter-spacing:.015em;line-height:.98;text-transform:none;
+ -webkit-text-stroke:0;transform:none;font-synthesis:none;
+}
+.two-worlds[data-world='shatserak'] #hero-title em,
+.two-worlds[data-world='shatserak'] #story-title em{
+ font-family:inherit;font-weight:600;font-style:normal;
+}
+
+/* Optional scope for book names, if data-series is added by the app. */
+.two-worlds .product-card[data-series='bw'] .product-name{font-family:var(--world-bw-font);font-weight:400;letter-spacing:.01em;line-height:1.12;text-transform:uppercase}
+.two-worlds .product-card[data-series='shatserak'] .product-name{font-family:var(--world-shatserak-font);font-weight:600;line-height:1.08}
+@media(max-width:600px){
+ .two-worlds .portal-city .portal-copy h2{font-size:19.5vw;line-height:.96}
+ .two-worlds .portal-fantasy .portal-copy h2{font-size:18.8vw;letter-spacing:.01em}
+ .two-worlds[data-world='shatserak'] .hero.world-hero #hero-title{font-size:19.4vw;letter-spacing:0}
+ .two-worlds[data-world='bw'] .hero.world-hero #hero-title{font-size:23vw;line-height:.98}
+}
+
+/* Embedded-font licence: BRO-OFL.txt
+Copyright (c) 2022, Pavel Gridasov (https://videohive.net/user/colorama/portfolio),
+with Reserved Font Name: "BRO"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+
+/* Embedded-font licence: CormorantUnicase-OFL.txt
+Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+
+/* medieval-font-v9.css */
+/* V9: Stieglitz SP Light, selected by Ameli from specimen option 01. */
+@font-face{
+ font-family:'Ri Medieval V9';font-style:normal;font-weight:300;font-display:swap;
+ src:url("../../assets/fonts-worlds/v9/StieglitzSP-Light.otf") format('opentype');
+ /* Use the title face for Cyrillic; punctuation uses the readable fallback. */
+ unicode-range:U+0400-052F;
+}
+:root{--world-shatserak-font:'Ri Medieval V9',Georgia,serif}
+.two-worlds .portal-fantasy .portal-copy h2,
+.two-worlds[data-world='shatserak'] .hero.world-hero #hero-title,
+.two-worlds[data-world='shatserak'] .chapter-copy #story-title,
+.two-worlds [data-reading-world='shatserak'] .path-heading h3,
+.two-worlds .product-card[data-series='shatserak'] .product-name,
+.two-worlds .product-detail[data-series='shatserak'] .detail-copy h2{
+ font-family:var(--world-shatserak-font);font-weight:300;font-style:normal;
+ text-transform:none;font-variant:normal;font-synthesis:none;
+ letter-spacing:.015em;line-height:1.08;
+ -webkit-text-stroke:0;transform:none;
+}
+.two-worlds[data-world='shatserak'] #hero-title em,
+.two-worlds[data-world='shatserak'] #story-title em{
+ font-family:inherit;font-weight:300;font-style:normal;
+}
+@media(max-width:600px){
+ .two-worlds .portal-fantasy .portal-copy h2{font-size:19.2vw;letter-spacing:0;line-height:1.08}
+ .two-worlds[data-world='shatserak'] .hero.world-hero #hero-title{font-size:20.1vw;letter-spacing:0;line-height:1.06}
+ .two-worlds[data-world='shatserak'] .chapter-copy #story-title{font-size:12.4vw;letter-spacing:0;line-height:1.15}
+ .two-worlds .product-detail[data-series='shatserak'] .detail-copy h2{font-size:46px;line-height:1.1}
+}
+
+/* Stieglitz SP Light, original font file unmodified.
+Copyright: Sasha Pavljenko / Павленко + дизайн. All rights reserved.
+Author and original SP download: https://pavljenko.ru/product/shrift-stieglitz
+Current SP terms: https://pavljenko.ru/page/sp (28.08.2026)
+This font uses the author's free SP terms, not SIL OFL.
+Personal and commercial use and embedding are permitted. Do not modify the
+font, remove author information or sell the font file. Retain the author's
+current SP terms and the original source link with redistribution.
+Full original author licence PDF, unchanged (embedded by the standalone packager):
+url("../../assets/fonts-worlds/v9/SP-License.pdf")
+*/
+
+/* typography.css */
+/* V12 shared type system. World lettering belongs to world names and quotations;
+   Golos handles the shop, navigation and all continuous reading. */
+:root{
+ --ui-font:'Golos Text',Arial,sans-serif;
+ --sans:var(--ui-font);--serif:var(--ui-font);
+ --type-body:17px;--type-control:16px;--type-meta:13px;
+ --type-heading:clamp(34px,3.8vw,54px);
+}
+body.cinema{font-family:var(--ui-font);font-size:var(--type-body);line-height:1.65;font-synthesis:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body.cinema :is(button,input,select,textarea){font-family:var(--ui-font)}
+body.cinema .skip{font-size:16px;line-height:1.5}
+
+/* A single, quiet heading style throughout the shared shop. */
+body.cinema .section-heading,
+body.cinema[data-world='shatserak'] .catalog .section-heading{display:block;margin-bottom:36px}
+body.cinema .section-heading h2,
+body.cinema.two-worlds .section-heading h2,
+body.cinema[data-world='shatserak'] .catalog .section-heading h2,
+body.cinema .closing h2{
+ font-family:var(--ui-font);font-size:var(--type-heading);font-weight:500;
+ font-style:normal;line-height:1.16;letter-spacing:-.035em;
+ text-transform:none;transform:none;-webkit-text-stroke:0;max-width:100%;
+}
+body.cinema .section-heading h2 em,
+body.cinema[data-world='shatserak'] .catalog .section-heading h2 em,
+body.cinema .closing h2 em{font:inherit;color:inherit}
+body.cinema :is(.catalog,.merch,.bonus-materials,.worlds){padding-top:88px;padding-bottom:88px}
+body.cinema .closing{padding-top:72px;padding-bottom:72px;min-height:0}
+body.cinema .closing>.eyebrow{display:none}
+body.cinema .closing-bottom{margin-top:30px;display:block}
+body.cinema .closing .text-link{font:400 17px/1.55 var(--ui-font);min-height:48px;gap:26px}
+body.cinema .closing-sigil{width:90px;height:210px;top:36px;right:10%;opacity:.22}
+
+/* Navigation stays legible instead of shrinking to fit. */
+body.cinema.two-worlds .header{height:88px;padding-inline:5%;gap:26px}
+body.cinema .header .wordmark,body.cinema .footer .wordmark{font-family:'Cover Condensed',var(--ui-font);font-size:36px;font-weight:400;line-height:1;letter-spacing:2px;white-space:nowrap}
+body.cinema .desktop-nav{margin-left:0;gap:28px;flex-shrink:0;font:400 15px/1.4 var(--ui-font)}
+body.cinema .desktop-nav a{min-height:44px;display:flex;align-items:center;gap:6px;padding-block:10px;white-space:nowrap}
+body.cinema .desktop-nav a span{font-size:12px;vertical-align:baseline;padding:0;color:#aaa}
+body.cinema .header-actions{gap:16px}
+body.cinema .experience-replay{font:400 14px/1.4 var(--ui-font);min-height:44px;letter-spacing:0;white-space:nowrap}
+body.cinema .bag-button{font:400 15px/1.4 var(--ui-font);gap:10px;min-height:44px}
+body.cinema .bag-button span{width:28px;height:28px;font-size:13px}
+body.cinema .icon-button{width:44px;height:44px;padding:10px;flex-shrink:0}
+body.cinema .icon-button svg{width:24px;height:24px}
+@media(max-width:1370px){body.cinema .header .experience-replay{display:none}}
+@media(max-width:1180px){
+ body.cinema .header .desktop-nav{display:none}
+ body.cinema .header .mobile-menu{display:grid}
+ body.cinema .header .header-actions{gap:12px}
+}
+
+/* World gate: real genre labels and controls, with the chosen world faces intact. */
+body.cinema .gate-heading{top:132px}
+body.cinema .gate-heading .eyebrow{font:400 12px/1.5 var(--ui-font);letter-spacing:.1em;margin-bottom:20px}
+body.cinema .gate-heading h1{font:400 clamp(38px,4.4vw,66px)/1.12 var(--ui-font);letter-spacing:-.045em}
+body.cinema .gate-heading h1 em{font:inherit;font-style:normal}
+body.cinema .portal-copy .portal-index{font:400 12px/1.5 var(--ui-font);letter-spacing:.07em;margin-bottom:24px;gap:16px}
+body.cinema .portal-index>span:first-child{font:400 18px/1.4 var(--ui-font);letter-spacing:0}
+body.cinema .portal-description{font:400 17px/1.6 var(--ui-font);color:#d0d0d0;max-width:34ch;margin-top:28px;min-height:0}
+body.cinema .portal-bottom{padding-top:22px;margin-top:28px;gap:22px}
+body.cinema .portal-enter{font:400 15px/1.5 var(--ui-font);letter-spacing:.015em;gap:15px}
+body.cinema .portal-enter i{width:48px;height:48px;font-size:24px;flex-shrink:0}
+body.cinema .portal-count{font:400 13px/1.5 var(--ui-font);letter-spacing:.02em;white-space:nowrap;color:#bbb}
+body.cinema .gate-caption{display:none}
+
+/* The immersive scenes have only large literary type and clear navigation. */
+body.cinema .hero-topline>span:first-child{font:inherit;padding-left:0}
+body.cinema .hero-topline{font:400 12px/1.5 var(--ui-font);letter-spacing:.08em}
+body.cinema .hero-topline>span:last-child{display:none}
+body.cinema.two-worlds .hero.world-hero .hero-invitation>p{font:400 17px/1.65 var(--ui-font);color:#dedede;max-width:360px}
+body.cinema .hero-invitation{gap:30px}
+body.cinema.two-worlds .world-hero .enter-story{font:400 15px/1.5 var(--ui-font);letter-spacing:.015em;gap:16px;min-height:48px}
+body.cinema .enter-symbol{width:52px;height:52px;font-size:28px;flex-shrink:0}
+body.cinema .world-hero-footer{font:400 15px/1.5 var(--ui-font);letter-spacing:0;gap:28px;bottom:40px;padding-top:18px}
+body.cinema .world-hero-footer :is(a,button){min-height:44px;display:flex;align-items:center;font:inherit;letter-spacing:inherit}
+body.cinema .gate-effects{font:400 14px/1.3 var(--ui-font);min-height:44px;padding:9px 15px;gap:8px;right:22px;bottom:20px;max-width:190px}
+body.cinema .gate-effects .effect-icon{font-size:22px}
+body.cinema.two-worlds[data-world='bw'] #story-title{font:400 clamp(42px,4.6vw,76px)/1.16 var(--world-bw-font);letter-spacing:.01em}
+body.cinema.two-worlds[data-world='bw'] #story .chapter-description{display:none}
+body.cinema.two-worlds[data-world='shatserak'] #story-title{font:300 clamp(50px,6.4vw,94px)/1.14 var(--world-shatserak-font);letter-spacing:.01em}
+body.cinema.two-worlds[data-world='shatserak'] #story .chapter-description{font:300 clamp(34px,3.5vw,48px)/1.28 var(--world-shatserak-font);letter-spacing:.01em;max-width:660px;color:#ccc;margin-top:25px}
+body.cinema #story .chapter-copy{max-width:64%}
+body.cinema #story .chapter-link{font:400 16px/1.5 var(--ui-font);gap:30px;min-height:48px;margin-top:28px}
+body.cinema #story .chapter-object>span{font:400 13px/1.5 var(--ui-font);letter-spacing:0}
+body.cinema #story .chapter-bottom a,body.cinema .memory-bottom a,body.cinema .field-bottom a{font:400 15px/1.5 var(--ui-font);letter-spacing:0;min-height:44px}
+body.cinema .field-scribble p{font:400 32px/1.3 var(--world-bw-font);letter-spacing:.02em}
+body.cinema .field-scribble{max-width:220px}
+
+/* Shared bookshop labels, prices and actions use the same readable scale. */
+body.cinema .catalog-bar{margin-bottom:36px}
+body.cinema .filters{gap:28px;flex-wrap:wrap}
+body.cinema .filter{font:400 16px/1.5 var(--ui-font);min-height:48px;padding:12px 0;letter-spacing:0}
+body.cinema .filter sup{font:400 12px/1 var(--ui-font);margin-left:5px}
+body.cinema .product-grid{align-items:start}
+body.cinema .product-card .product-meta,body.cinema #merch-grid .product-meta{font:400 13px/1.6 var(--ui-font);letter-spacing:.025em;margin-top:20px;color:#595959;text-transform:none}
+body.cinema .product-card .product-tag,body.cinema #merch-grid .product-tag{font:400 12px/1.5 var(--ui-font);letter-spacing:0;top:14px;right:14px;padding:6px 10px;max-width:calc(100% - 28px);text-align:center}
+body.cinema.two-worlds .product-grid .product-name{font-size:34px;line-height:1.2;margin-top:12px;letter-spacing:.01em;overflow-wrap:anywhere}
+body.cinema.two-worlds .product-card[data-series='shatserak'] .product-name{font:300 42px/1.15 var(--world-shatserak-font);letter-spacing:.01em}
+body.cinema .product-buy{gap:14px 20px;flex-wrap:wrap;align-items:center;margin-top:20px;padding-top:16px;min-height:68px}
+body.cinema .product-price{font:500 20px/1.4 var(--ui-font);white-space:nowrap}
+body.cinema .product-format,body.cinema.two-worlds .external-format{font:400 15px/1.5 var(--ui-font);max-width:none;color:#555;white-space:normal}
+body.cinema.two-worlds .add-button{font:400 15px/1.4 var(--ui-font);gap:12px;min-height:44px;padding:5px 0}
+body.cinema .add-button span{width:32px;height:32px;font-size:22px}
+body.cinema.two-worlds :is(.external-book-action,.external-book-link){font:400 15px/1.5 var(--ui-font);letter-spacing:0;gap:16px;min-height:44px;white-space:normal}
+body.cinema .merch-card .product-name,body.cinema .merch-card:first-child .product-name{font:500 27px/1.3 var(--ui-font);letter-spacing:-.025em;margin-top:12px;overflow-wrap:anywhere}
+body.cinema .merch-card .product-meta{color:#bbb}
+body.cinema .merch-card .product-tag{color:#ddd}
+body.cinema .merch-card .product-buy{align-items:center}
+body.cinema .product-grid .product-visual{height:360px}
+body.cinema.two-worlds .catalog #book-grid[data-collection='shatserak']{max-width:1040px;gap:48px}
+body.cinema.two-worlds .catalog #book-grid[data-collection='bw']{gap:32px}
+body.cinema.two-worlds[data-world='shatserak'] .catalog .product-card .product-meta{color:#b0b0b0}
+body.cinema.two-worlds[data-world='shatserak'] .catalog :is(.product-format,.external-format){color:#b7b7b7}
+body.cinema.two-worlds[data-world='shatserak'] .catalog .filter{color:#aaa}
+body.cinema.two-worlds[data-world='shatserak'] .catalog .filter.active{color:#eee}
+body.cinema.two-worlds[data-world='shatserak'] .catalog :is(.product-price,.add-button,.external-book-action,.external-book-link){color:#e2e2e2}
+
+/* Bonuses have one title, with no second explanatory column. */
+body.cinema .bonus-tabs{gap:32px;margin-bottom:34px}
+body.cinema .bonus-tab{font:400 16px/1.5 var(--ui-font);letter-spacing:0;min-height:52px;padding:14px 0;max-width:none}
+body.cinema .bonus-chapter-warning{font:400 15px/1.6 var(--ui-font);color:#bdbdbd;margin:0 0 24px}
+body.cinema .bonus-order{font:400 13px/1.5 var(--ui-font);letter-spacing:0;padding-top:4px}
+body.cinema .bonus-chapter{grid-template-columns:38px minmax(0,1fr) auto;gap:24px;padding-block:32px}
+body.cinema .bonus-chapter-copy h4{font:500 26px/1.3 var(--ui-font);letter-spacing:-.02em}
+body.cinema .bonus-chapter-copy p{font:400 16px/1.65 var(--ui-font);color:#bdbdbd;margin-top:12px}
+body.cinema .bonus-actions{gap:12px 24px}
+body.cinema .bonus-actions a{font:400 15px/1.5 var(--ui-font);gap:18px;min-height:44px;color:#ddd}
+body.cinema .bonus-library-card--unified{padding:44px 48px;gap:60px;min-height:0}
+body.cinema .bonus-library-card--unified h4{font:500 34px/1.22 var(--ui-font);letter-spacing:-.025em}
+body.cinema .bonus-library-card--unified .bonus-library-copy>p{font:400 17px/1.65 var(--ui-font);color:#c8c8c8;max-width:40ch;margin:20px 0}
+body.cinema .bonus-library-card--unified .bonus-library-copy>.bonus-spoiler{font-size:15px;color:#d1c7b5}
+body.cinema :is(.bonus-button,.bonus-secondary){font:400 16px/1.5 var(--ui-font);min-height:48px;padding:12px 20px}
+
+/* Reading order is a list, not a cluster of tiny captions. */
+body.cinema .world-path{gap:60px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);padding-block:30px}
+body.cinema .path-heading>span:first-child{font:400 12px/1.5 var(--ui-font);letter-spacing:.07em;color:#626262}
+body.cinema .path-heading .genre{font:400 13px/1.6 var(--ui-font);letter-spacing:.015em;margin-top:20px;color:#626262}
+body.cinema .path-heading h3{font-size:40px;line-height:1.15;margin-top:16px;letter-spacing:.01em}
+body.cinema .reading-order button{grid-template-columns:38px minmax(0,1fr) 24px;gap:16px;min-height:78px;padding-block:18px;text-align:left;align-items:center}
+body.cinema .reading-order button>span{font:400 14px/1.5 var(--ui-font);color:#666}
+body.cinema .reading-order strong{font:500 21px/1.4 var(--ui-font);letter-spacing:-.02em;overflow-wrap:anywhere}
+body.cinema .reading-order b{font:400 22px/1 var(--ui-font);justify-self:end}
+body.cinema.two-worlds[data-world='shatserak'] .path-heading>span:first-child,
+body.cinema.two-worlds[data-world='shatserak'] .path-heading .genre,
+body.cinema.two-worlds[data-world='shatserak'] .reading-order button>span{color:#b8b8b8}
+
+body.cinema .footer{padding:42px 5%;gap:32px;flex-wrap:wrap;align-items:center}
+body.cinema .footer>p{font:400 14px/1.6 var(--ui-font);max-width:38ch;color:#b9b9b9}
+body.cinema .footer-links{font:400 15px/1.5 var(--ui-font);gap:24px}
+body.cinema .footer-links a{min-height:44px;display:flex;align-items:center}
+body.cinema .toast{font:400 16px/1.5 var(--ui-font);max-width:min(440px,calc(100vw - 32px));padding:16px 20px}
+
+@media(max-width:1100px){
+ body.cinema.two-worlds .catalog #book-grid[data-collection='bw']{grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 30px}
+ body.cinema .bonus-chapter{grid-template-columns:34px minmax(0,1fr)}
+ body.cinema .bonus-actions{grid-column:2}
+ body.cinema .world-path{gap:36px}
+ body.cinema .product-buy{align-items:flex-start}
+}
+@media(max-width:720px){
+ body.cinema .world-path{grid-template-columns:minmax(0,1fr);gap:26px}
+ body.cinema .path-heading .genre{display:none}
+ body.cinema .bonus-library-card--unified{gap:32px;padding:32px}
+ body.cinema .product-grid .product-visual{height:310px}
+ body.cinema .portal-description{font-size:16px}
+}
+@media(max-width:600px){
+ :root{--type-body:16px;--type-control:15px;--type-meta:12px;--type-heading:34px}
+ body.cinema.two-worlds .header{height:76px;padding-inline:6%;gap:14px}
+ body.cinema .header .wordmark{font-size:31px;letter-spacing:1.7px}
+ body.cinema .header .header-actions{gap:6px}
+ body.cinema .header .bag-button{font-size:14px;gap:6px}
+ body.cinema .header .bag-button span{font-size:12px;width:25px;height:25px}
+ body.cinema .header #search-open{display:none}
+ body.cinema .gate-heading{top:120px;left:7%;right:7%}
+ body.cinema .gate-heading h1{font-size:39px;max-width:310px;line-height:1.12}
+ body.cinema .gate-heading .eyebrow{font-size:12px;letter-spacing:.045em;margin-bottom:16px}
+ body.cinema .portal-copy{bottom:52px}
+ body.cinema .portal-copy .portal-index{font-size:12px;letter-spacing:.02em;gap:12px;margin-bottom:20px}
+ body.cinema .portal-index i{width:24px}
+ body.cinema .portal-index>span:first-child{font-size:16px}
+ body.cinema .portal-description{font-size:16px;line-height:1.6;max-width:29ch;margin-top:22px}
+ body.cinema .portal-bottom{gap:12px;margin-top:24px;padding-top:18px}
+ body.cinema .portal-enter{font-size:14px;gap:12px;letter-spacing:0}
+ body.cinema .portal-count{font-size:12px}
+ body.cinema .portal-enter i{width:44px;height:44px;font-size:22px}
+ body.cinema .world-portal:first-child{min-height:92svh}
+ body.cinema .world-portal{min-height:76svh}
+ body.cinema .hero-topline{font-size:12px;letter-spacing:.035em}
+ body.cinema.two-worlds .hero.world-hero .hero-copy{top:24%;left:7%;width:86%}
+ body.cinema.two-worlds .hero.world-hero .hero-invitation>p{font-size:17px;line-height:1.6;max-width:30ch}
+ body.cinema .hero-invitation{margin-top:26px}
+ body.cinema.two-worlds .world-hero .enter-story{font-size:15px;gap:14px;max-width:100%;letter-spacing:0}
+ body.cinema .enter-symbol{width:48px;height:48px}
+ body.cinema .world-hero-footer{font-size:15px;gap:18px;bottom:80px;left:7%;right:7%;padding-top:14px;justify-content:space-between;flex-wrap:wrap}
+ body.cinema .world-hero-footer :is(a,button){font-size:15px}
+ body.cinema .gate-effects{right:14px;bottom:14px;font-size:13px;min-height:44px;padding:9px 13px}
+ body.cinema.two-worlds #story .chapter-copy{max-width:100%}
+ body.cinema.two-worlds[data-world='bw'] #story-title{font-size:11.9vw;line-height:1.2}
+ body.cinema.two-worlds[data-world='shatserak'] #story-title{font-size:15.4vw!important;line-height:1.16!important}
+ body.cinema.two-worlds[data-world='shatserak'] #story .chapter-description{font-size:34px;line-height:1.28;margin-top:22px}
+ body.cinema #story .chapter-link{font-size:16px;margin-top:26px}
+ body.cinema #story .chapter-object>span{font-size:12px}
+ body.cinema #story{padding-top:110px;padding-bottom:115px}
+ body.cinema #story .chapter-object{margin-top:30px;width:116px}
+ body.cinema #story .chapter-bottom a,body.cinema .memory-bottom a,body.cinema .field-bottom a{font-size:15px}
+ body.cinema .field-scribble p{font-size:28px;line-height:1.35}
+ body.cinema .field-scribble{max-width:180px}
+ body.cinema :is(.catalog,.merch,.bonus-materials,.worlds){padding-top:62px;padding-bottom:62px}
+ body.cinema .section-heading{margin-bottom:28px}
+ body.cinema .section-heading h2,body.cinema[data-world='shatserak'] .catalog .section-heading h2{font-size:34px;line-height:1.2;letter-spacing:-.035em}
+ body.cinema .filters{gap:12px 22px;max-width:100%}
+ body.cinema .filter{font-size:15px;min-height:48px;padding:12px 0}
+ body.cinema .filter sup{font-size:12px}
+ body.cinema .catalog-bar{margin-bottom:28px}
+ body.cinema.two-worlds .product-grid,body.cinema.two-worlds .catalog #book-grid[data-collection='bw'],body.cinema.two-worlds .catalog #book-grid[data-collection='shatserak']{gap:38px 22px}
+ body.cinema.two-worlds .product-grid .product-name{font-size:32px;line-height:1.2}
+ body.cinema.two-worlds .product-card[data-series='shatserak'] .product-name{font-size:40px;line-height:1.18}
+ body.cinema .product-card .product-meta,body.cinema #merch-grid .product-meta{font-size:12px;line-height:1.6;margin-top:18px}
+ body.cinema .product-card .product-tag,body.cinema #merch-grid .product-tag{font-size:12px;padding:6px 10px}
+ body.cinema .product-price{font-size:20px}
+ body.cinema .product-format,body.cinema.two-worlds .external-format{font-size:15px}
+ body.cinema.two-worlds .add-button{font-size:15px}
+ body.cinema .merch-card .product-name,body.cinema .merch-card:first-child .product-name{font-size:26px;line-height:1.3}
+ body.cinema .merch-grid{gap:36px}
+ body.cinema .bonus-tabs{gap:26px;margin-bottom:28px}
+ body.cinema .bonus-tab{font-size:16px;max-width:none}
+ body.cinema .bonus-chapter{grid-template-columns:26px minmax(0,1fr);gap:16px;padding-block:28px}
+ body.cinema .bonus-order{font-size:13px}
+ body.cinema .bonus-chapter-copy h4{font-size:24px}
+ body.cinema .bonus-chapter-copy p{font-size:16px}
+ body.cinema .bonus-actions a{font-size:15px}
+ body.cinema .bonus-library-card--unified{padding:28px 22px;gap:30px}
+ body.cinema .bonus-library-card--unified h4{font-size:28px;line-height:1.25}
+ body.cinema .bonus-library-card--unified .bonus-library-copy>p{font-size:16px;line-height:1.65;margin:18px 0}
+ body.cinema .bonus-library-card--unified .bonus-library-copy>.bonus-spoiler{font-size:15px}
+ body.cinema .path-heading>span:first-child{font-size:12px}
+ body.cinema .path-heading h3{font-size:38px;line-height:1.2;margin-top:12px}
+ body.cinema .reading-order button{grid-template-columns:30px minmax(0,1fr) 22px;gap:12px;min-height:76px;padding-block:18px}
+ body.cinema .reading-order strong{font-size:19px;line-height:1.45}
+ body.cinema .reading-order button>span{font-size:14px}
+ body.cinema .closing{padding-block:60px}
+ body.cinema .closing h2{font-size:38px;line-height:1.2}
+ body.cinema .closing .text-link{font-size:17px;gap:22px}
+ body.cinema .closing-sigil{width:65px;height:160px;right:8%;top:32px;opacity:.12}
+ body.cinema .footer{padding:32px 7%;display:flex;gap:22px}
+ body.cinema .footer>p{font-size:14px;line-height:1.6;max-width:29ch}
+ body.cinema .footer-links{font-size:15px}
+}
+@media(max-width:480px){
+ body.cinema.two-worlds .product-grid,body.cinema.two-worlds .catalog #book-grid[data-collection='bw'],body.cinema.two-worlds .catalog #book-grid[data-collection='shatserak']{grid-template-columns:minmax(0,1fr);gap:42px;max-width:none}
+ body.cinema .product-grid .product-visual{height:390px}
+ body.cinema .product-buy{justify-content:space-between;align-items:center}
+ body.cinema .product-grid .product-buy .product-format{max-width:48%}
+ body.cinema .merch-grid{grid-template-columns:minmax(0,1fr)}
+ body.cinema .merch-card .product-visual,body.cinema .merch-card:first-child .product-visual{height:330px}
+}
+@media(max-width:360px){
+ body.cinema .gate-heading h1{font-size:36px}
+ body.cinema .portal-enter{font-size:14px;gap:10px}
+ body.cinema .portal-count{font-size:12px}
+ body.cinema .portal-description{font-size:16px}
+ body.cinema .product-grid .product-visual{height:350px}
+ body.cinema .product-buy{gap:12px;flex-wrap:wrap}
+ body.cinema .bonus-library-card--unified{padding-inline:20px}
+ body.cinema .bonus-library-card--unified h4{font-size:27px}
+}
+
+/* Keep the complete quotation readable over the light shaft in the city scene. */
+body.cinema.two-worlds[data-world='bw'] #story{background:linear-gradient(90deg,#070707e8,#070707a6 68%,#07070759)}
+body.cinema.two-worlds[data-world='bw'] #story-title em{color:#e4e4e4}
+body.cinema .hero-book-note small{font:400 12px/1.5 var(--ui-font);letter-spacing:.02em}
+body.cinema .hero-book-note em{font:400 15px/1.5 var(--ui-font);font-style:normal;letter-spacing:0}
+
+/* The merchandise gallery had older ID-scoped type rules. */
+body.cinema #merch-grid .product-meta{font:400 13px/1.6 var(--ui-font);color:#bdbdbd;letter-spacing:.015em}
+body.cinema #merch-grid .product-tag{font:400 12px/1.5 var(--ui-font);color:#252525;background:#eeeeeeeb;border-color:#777;padding:6px 10px;letter-spacing:0}
+body.cinema #merch-grid .product-price{font:500 20px/1.4 var(--ui-font);color:#eee}
+body.cinema #merch-grid .add-button{font:400 15px/1.5 var(--ui-font);color:#eee;min-height:44px;gap:12px}
+@media(max-width:600px){body.cinema #merch-grid .product-meta{font-size:12px}}
+
+body.cinema .catalog .product-card .product-tag{top:0}
+body.cinema #merch-grid .product-name{font:500 27px/1.3 var(--ui-font);letter-spacing:-.025em}
+@media(max-width:600px){body.cinema #merch-grid .product-name{font-size:26px}}
+
+/* author-page-v50.css?v=133 */
+/* The author has one neutral reading space shared by both universes. */
+:root{--author-paper:#eeeDE7;--author-ink:#171815;--author-ui:'Golos Text',Arial,sans-serif;--author-display:'Cover Condensed','Arial Narrow',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}
+body.author-document{margin:0;background:#080808;color:#eeeee7;font:400 18px/1.7 var(--author-ui);-webkit-font-smoothing:antialiased}
+.author-document h1,.author-document h2,.author-document h3,.author-document p,.author-document figure{margin:0}
+.author-document button,.author-document input{font:inherit}.author-document button{cursor:pointer}.author-document a{color:inherit;text-decoration:none}
+.author-document a,.author-document button{-webkit-tap-highlight-color:transparent}
+.author-document :focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.author-document [hidden]{display:none!important}
+.author-skip{position:fixed;left:20px;top:-100px;z-index:100;background:var(--author-paper);color:var(--author-ink)!important;padding:12px 20px}
+.author-skip:focus{top:12px}
+.author-header{position:absolute;top:0;left:0;right:0;z-index:10;padding:20px 5%;min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid #ffffff21}
+.author-wordmark{font:400 39px/1 var(--author-display);letter-spacing:.025em;white-space:nowrap}
+.author-header nav{display:flex;align-items:center;gap:28px;font-size:15px}
+.author-header nav a{display:inline-flex;align-items:center;min-height:44px}
+.author-header nav a:hover,.author-header nav a:focus-visible{text-decoration:underline;text-underline-offset:7px}
+.author-world-return{display:inline-flex;align-items:center;gap:18px;min-height:44px;font-size:15px;border-bottom:1px solid #ffffff60}
+.author-hero{position:relative;isolation:isolate;overflow:hidden;min-height:780px;min-height:100svh;display:flex;align-items:center;padding:170px 7% 130px;background:#080808}
+.author-portrait{position:absolute;z-index:-1;width:min(64vw,960px);aspect-ratio:1;right:-6vw;top:50%;transform:translateY(-45%)}
+.author-portrait img{display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(1);mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 44%,transparent 57%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 44%,transparent 57%)}
+.author-hero::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(0deg,#080808 0%,#08080822 25%,transparent 65%)}
+.author-hero-copy{position:relative;z-index:1;width:55%;max-width:700px}
+.author-eyebrow{font:400 14px/1.5 var(--author-ui);letter-spacing:.09em;text-transform:uppercase;color:#b9b9ae}
+.author-hero h1{font:400 clamp(110px,13vw,200px)/.95 var(--author-display);letter-spacing:.015em;text-transform:uppercase;margin:24px 0 35px}
+.author-lead{max-width:500px;font:400 clamp(20px,2vw,26px)/1.55 var(--author-ui);color:#deded3}
+.author-hero-copy>.author-world-return{margin-top:34px;gap:34px;font-size:16px}
+.author-hero-copy>.author-world-return span{font-size:26px}
+.author-path{position:relative;background:var(--author-paper);color:var(--author-ink);padding:92px 7% 100px}
+.author-path::before{content:'';position:absolute;left:0;right:0;top:-52px;height:54px;background:var(--author-paper);clip-path:polygon(0 68%,3% 72%,6% 54%,9% 67%,13% 43%,16% 61%,20% 39%,24% 57%,28% 38%,31% 52%,35% 29%,39% 47%,43% 34%,47% 55%,51% 40%,54% 60%,58% 39%,63% 57%,67% 35%,72% 52%,76% 41%,81% 58%,85% 40%,90% 60%,94% 47%,97% 65%,100% 54%,100% 100%,0 100%)}
+.author-section-heading{max-width:1120px;margin:0 auto 54px;display:flex;align-items:end;justify-content:space-between;gap:40px}
+.author-section-heading h2,.author-questions h2,.author-contact h2{font:400 clamp(48px,6vw,86px)/1.08 var(--author-display);letter-spacing:.015em;text-transform:uppercase}
+.author-section-heading .author-eyebrow{color:#66685f;margin-bottom:18px}
+.author-path-note{max-width:285px;color:#64665e;font-size:17px}
+.author-manuscript{position:relative;max-width:1120px;margin:auto;border-top:1px solid #17181555}
+.author-story-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-bottom:1px solid #17181540}
+.author-story-tab{min-height:68px;padding:18px 0;display:flex;align-items:center;justify-content:flex-start;gap:16px;border:0;border-bottom:3px solid transparent;background:none;color:#696b62;text-align:left;font-size:18px}
+.author-story-tab>span{font-size:13px;font-variant-numeric:tabular-nums;color:#77796f}
+.author-story-tab[aria-selected=true]{border-bottom-color:#171815;color:#171815}
+.author-story-tab:hover{color:#171815}
+.author-story-stage{position:relative;min-height:525px;padding:58px 100px 42px 0}
+.author-story-panel{max-width:760px;animation:author-page-enter .45s ease both}
+.author-story-panel h3{font:400 clamp(34px,3.8vw,52px)/1.15 var(--author-display);text-transform:uppercase;letter-spacing:.015em;margin-bottom:28px}
+.author-story-panel p{font-size:20px;line-height:1.85;max-width:66ch}
+.author-story-panel p+p{margin-top:1em}
+.author-folio{position:absolute;right:2px;top:58px;writing-mode:vertical-rl;font:400 15px/1.5 var(--author-ui);letter-spacing:.08em;color:#77796f}
+.author-path-quote{max-width:1120px;margin:15px auto 0!important;padding-top:32px;border-top:1px solid #17181540;font:400 clamp(27px,3.1vw,42px)/1.3 var(--author-display);text-transform:uppercase;max-width:1120px}
+.author-path-quote span{display:block;max-width:830px}
+.author-podcast {
+  padding: clamp(56px, 7vw, 100px) 7%;
+  background: #10110e;
+  border-bottom: 1px solid #ffffff25;
+}
+.author-podcast-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  max-width: 1120px;
+  margin: auto;
+}
+.author-podcast h2 {
+  margin: 14px 0 20px;
+  font: 400 clamp(40px, 5.1vw, 74px)/1.04 var(--author-display);
+  letter-spacing: .015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.author-podcast-description {
+  max-width: 42ch;
+  color: #deded3;
+}
+.author-document .author-podcast-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 16px;
+  gap: 10px;
+  font-size: 16px;
+  color: #c4c5ba;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.author-document .author-podcast-link:hover { color: #fff; }
+.author-podcast-cover {
+  display: block;
+  border: 1px solid #ffffff25;
+  background: #0a0a09;
+}
+.author-podcast-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.author-podcast-watch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 16px;
+  font-size: 16px;
+}
+.author-podcast-watch::before {
+  content: '';
+  border-block: 6px solid transparent;
+  border-left: 9px solid currentColor;
+}
+.author-podcast-cover:is(:hover, :focus-visible) .author-podcast-watch {
+  background: var(--author-paper);
+  color: var(--author-ink);
+}
+@media (max-width: 820px) {
+  .author-podcast-inner { grid-template-columns: minmax(0, 1fr); }
+  .author-podcast h2 { text-wrap: wrap; }
+}
+.author-questions{padding:104px 7% 110px;background:#0a0a09}
+.author-questions-inner{max-width:1120px;margin:auto}
+.author-questions h2{margin-bottom:30px}
+.author-questions-intro{font-size:18px;max-width:640px;color:#bdbdb2}
+.author-spoiler{display:flex;gap:14px;align-items:flex-start;margin:24px 0 32px!important;font:400 16px/1.65 var(--author-ui);color:#b5b5aa}
+.author-spoiler>span:first-child{font:400 28px/1 var(--author-display);transform:rotate(-8deg)}
+.author-search{display:flex;align-items:center;gap:14px;max-width:540px;min-height:54px;border-bottom:1px solid #ffffff45;margin:36px 0 20px}
+.author-search:focus-within{border-color:#eeeeDF}
+.author-search svg{flex:0 0 20px;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;color:#b5b5aa}
+.author-search input{width:100%;min-width:0;border:0;padding:10px 0;background:none;color:inherit;font-size:17px;outline:none!important}
+.author-search input::placeholder{color:#9e9e93}
+.author-question-stats{font-size:15px;color:#999b90;margin:0 0 22px!important;min-height:26px}
+.author-question-topic{border-top:1px solid #ffffff35}
+.author-question-topic:last-child{border-bottom:1px solid #ffffff35}
+.author-question-topic>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 26px;align-items:center;gap:24px;min-height:86px;padding:20px 0;cursor:pointer;list-style:none}
+.author-question-topic>summary::-webkit-details-marker{display:none}
+.author-question-topic>summary h3{font:400 26px/1.4 var(--author-ui)}
+.author-question-topic>summary small{font-size:15px;color:#a6a89c}
+.author-question-symbol{font:300 29px/1 var(--author-ui);text-align:center;transition:transform .2s}
+.author-question-topic[open] .author-question-symbol{transform:rotate(45deg)}
+.author-question-list{list-style:none;margin:0;padding:0 0 20px}
+.author-question{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:22px;align-items:start;padding:17px 0;border-top:1px solid #ffffff18}
+.author-question-number{padding-top:5px;color:#919387;font-size:13px;font-variant-numeric:tabular-nums}
+.author-question h4{margin:0;font:400 19px/1.65 var(--author-ui)}
+.author-video-link{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;white-space:nowrap;font:400 16px/1.5 var(--author-ui);color:#b6b8aa!important}
+.author-video-link:hover{text-decoration:underline;text-underline-offset:6px;color:#fff!important}
+.author-question-empty{padding:35px 0;font-size:18px;color:#b8baae}
+.author-question-empty button{border:0;border-bottom:1px solid currentColor;background:none;color:inherit;min-height:44px;margin-top:12px;padding:0;font-size:16px}
+.author-next-worlds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #ffffff35}
+.author-next-world{position:relative;isolation:isolate;overflow:hidden;min-height:235px;padding:54px 14%;display:flex;align-items:center;justify-content:space-between;gap:24px;background:#10110e;border-bottom:1px solid #ffffff25}
+.author-next-world:first-child{border-right:1px solid #ffffff25}
+.author-next-world strong{position:relative;z-index:2;font:400 clamp(36px,4.4vw,68px)/1.05 var(--author-display);text-transform:uppercase}
+.author-next-world span{position:relative;z-index:2;font:400 36px/1 var(--author-ui)}
+/* V57: cropped world details, distinct from the home page's hero scenes. */
+.author-next-world::before{content:'';position:absolute;inset:-1px;z-index:0;pointer-events:none;background-size:cover;background-repeat:no-repeat;opacity:.56;filter:grayscale(1) contrast(1.08);transform:scale(1);transition:opacity .4s ease,transform .8s cubic-bezier(.2,.65,.3,1)}
+.author-next-world::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,6,5,.82),rgba(5,6,5,.5) 62%,rgba(5,6,5,.35)),linear-gradient(0deg,rgba(5,6,5,.38),transparent 65%)}
+.author-next-world[href$='#world-black-white']::before{background-image:var(--ri-author-bw-v108,none);background-position:50% 47%}
+.author-next-world[href$='#world-shatserak']::before{background-image:var(--ri-author-shatserak-v108,none);background-size:240% auto;background-position:100% 56%}
+.author-next-world:is(:hover,:focus-visible)::before{opacity:.7;transform:scale(1.025)}
+@media(prefers-reduced-motion:reduce){.author-next-world::before{transition:none}.author-next-world:is(:hover,:focus-visible)::before{transform:none}}
+.author-contact{padding:85px 7% 36px;background:#080808}
+.author-contact-inner{max-width:1120px;margin:auto}
+.author-contact h2{font-size:54px;margin-bottom:34px}
+.author-socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 42px}
+.author-socials a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:66px;border-bottom:1px solid #ffffff35;font-size:19px}
+.author-socials a:hover{border-color:#eee}
+.author-contact-bottom{display:flex;gap:25px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:48px;font-size:15px;color:#aaaCA0}
+.author-contact-bottom a{min-height:44px;display:inline-flex;align-items:center}
+.author-instagram-note{font-size:13px;line-height:1.7;color:#818578;margin-top:25px!important;max-width:800px}
+@keyframes author-page-enter{from{transform:translateY(14px)}to{transform:translateY(0)}}
+@media(max-width:1000px){
+ .author-header{padding-inline:5%;gap:18px}.author-header nav{gap:18px}
+ .author-hero{padding-left:6%;padding-right:6%}.author-hero-copy{width:58%}.author-hero h1{font-size:132px}
+ .author-lead{font-size:22px}.author-portrait{width:760px;right:-150px}
+ .author-section-heading{display:block}.author-path-note{margin-top:22px;max-width:600px}
+ .author-story-stage{padding-right:55px;min-height:570px}.author-question{gap:16px}.author-question h4{font-size:18px}
+}
+@media(max-width:700px){
+ html{scroll-padding-top:80px}.author-header{min-height:76px;padding-block:14px}.author-wordmark{font-size:31px}
+ .author-header nav{display:none}.author-header .author-world-return{font-size:15px}
+ .author-hero{display:block;padding:570px 7% 100px;min-height:0}.author-hero-copy{width:100%;max-width:none}
+ .author-hero h1{font-size:clamp(84px,22vw,120px);margin:20px 0 28px}.author-lead{font-size:20px;line-height:1.65;max-width:480px}
+ .author-portrait{top:55px;right:-250px;width:600px;transform:none}.author-hero::after{background:linear-gradient(0deg,#080808 0%,#080808 22%,transparent 65%)}
+ .author-path{padding:65px 7% 70px}.author-section-heading{margin-bottom:38px}.author-section-heading h2,.author-questions h2{font-size:54px}
+ .author-path-note{font-size:17px}.author-story-tabs{gap:15px}.author-story-tab{min-height:66px;gap:9px;font-size:16px;line-height:1.3}
+ .author-story-tab>span{font-size:11px}.author-story-stage{padding:38px 28px 30px 0;min-height:620px}
+ .author-story-panel h3{font-size:36px;margin-bottom:24px}.author-story-panel p{font-size:18px;line-height:1.85}
+ .author-folio{top:40px;font-size:12px}.author-path-quote{font-size:30px;padding-top:26px}
+ .author-questions{padding:72px 7% 80px}.author-questions-intro{font-size:17px}
+ .author-question-topic>summary{gap:13px;min-height:84px}.author-question-topic>summary h3{font-size:22px}
+ .author-question{grid-template-columns:22px minmax(0,1fr);gap:3px 12px;padding:16px 0}
+ .author-question-number{grid-column:1;grid-row:1}.author-question h4{grid-column:2;grid-row:1;font-size:17px;line-height:1.7}
+ .author-video-link{grid-column:2;grid-row:2;justify-content:flex-start;font-size:16px}
+ .author-next-worlds{grid-template-columns:1fr}.author-next-world{min-height:165px;padding:42px 7%}.author-next-world:first-child{border-right:0}
+ .author-next-world strong{font-size:48px}.author-contact{padding:65px 7% 30px}
+ .author-socials{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.author-socials a{font-size:17px;min-height:64px}
+ .author-contact-bottom{margin-top:36px;gap:8px 24px}.author-instagram-note{font-size:12px}
+}
+@media(max-width:360px){
+ .author-header{padding-inline:6%}.author-wordmark{font-size:29px}.author-hero{padding-top:550px}
+ .author-portrait{right:-265px}.author-lead{font-size:18px}
+ .author-section-heading h2,.author-questions h2{font-size:48px}.author-story-tabs{gap:10px}.author-story-tab{gap:6px;font-size:15px}
+ .author-story-stage{padding-right:22px;min-height:750px}.author-story-panel h3{font-size:33px}.author-story-panel p{font-size:18px}
+ .author-question-topic>summary h3{font-size:20px}.author-socials{gap:0 17px}.author-socials a{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.author-story-panel{animation:none}.author-question-symbol{transition:none}}
+
+/* author-reading-v68.css?v=68 */
+/* A reading measure for biography, and a tighter rhythm for the question index. */
+@media screen {
+  body.author-document .author-story-panel p {
+    line-height: 1.7;
+  }
+  body.author-document .author-story-panel p + p {
+    margin-top: .9em;
+  }
+  body.author-document .author-question {
+    padding-block: 14px;
+  }
+  body.author-document .author-question h4 {
+    line-height: 1.5;
+  }
+}
+@media screen and (max-width: 700px) {
+  body.author-document .author-story-stage {
+    min-height: 0;
+  }
+}
+
+/* footer-consistency-v69.css?v=69 */
+/* One footer note and development credit across the worlds and author page. */
+body.cinema.two-worlds .footer.author-footer .footer-note-v69,
+body.author-document .author-contact .footer-note-v69 {
+  width: 100%;
+  max-width: none;
+  margin: 24px 0 0 !important;
+  padding: 0;
+  color: #a6a6a0;
+  font: 400 14px/1.65 var(--ui-font, var(--author-ui, 'Golos Text', Arial, sans-serif));
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+.footer-note-tail-v69 {
+  white-space: nowrap;
+}
+body.cinema.two-worlds .footer.author-footer .footer-credit-v69,
+body.author-document .author-contact .footer-credit-v69 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 3px 6px;
+  width: 100%;
+  margin: 24px 0 0;
+  padding: 0;
+  color: #a6a6a0;
+  font: 400 13px/1.5 var(--ui-font, var(--author-ui, 'Golos Text', Arial, sans-serif));
+  letter-spacing: 0;
+  text-align: right;
+}
+.footer-credit-name-v69 {
+  color: #d0d0ca;
+  white-space: nowrap;
+}
+
+/* author-heading-v72.css?v=72 */
+body.author-document #author-path .author-section-heading {
+  display: block;
+}
+body.author-document #author-path #author-path-title {
+  max-width: 1080px;
+  text-wrap: balance;
+}
+@media (max-width: 700px) {
+  body.author-document #author-path #author-path-title {
+    font-size: clamp(38px, 10vw, 54px);
+    line-height: 1.1;
+  }
+}
+
+/* author-shatserak-tile-v74.css?v=108 */
+/* The hood and black eyes from the Shata poem, framed behind the world link. */
+body.author-document .author-next-world[href$='#world-shatserak']::before {
+  background-image: var(--ri-author-shatserak-v108,none);
+  background-size: 150% auto;
+  background-position: 18% 38%;
+}
+
+/* author-refinement-v84.css?v=84 */
+/* One quiet manuscript sequence, with the dream revealed only on its final page. */
+body.author-document.author-tabs-ready-v84 .author-story-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  perspective: 1400px;
+}
+body.author-document.author-tabs-ready-v84 .author-story-panel,
+body.author-document.author-tabs-ready-v84 .author-story-panel[hidden] {
+  display: block !important;
+  grid-area: 1 / 1;
+  align-self: start;
+  width: 100%;
+  min-width: 0;
+  animation: none;
+  transform-origin: left center;
+}
+/* All three pages keep their natural measure in the same grid cell. Switching
+   never empties the stage, waits on a timer or changes its measured height. */
+body.author-document.author-tabs-ready-v84 .author-story-panel[hidden] {
+  visibility: hidden;
+  pointer-events: none;
+}
+body.author-document .author-folio-number-v84 {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+body.author-document .author-dream-v84 {
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid #17181530;
+}
+body.author-document .author-story-panel .author-dream-intro-v84 {
+  margin: 0 0 12px;
+  color: #66685f;
+  font: 400 16px/1.5 var(--author-ui);
+}
+body.author-document .author-dream-v84 blockquote {
+  margin: 0;
+  max-width: 760px;
+  font: 400 clamp(29px, 3.1vw, 42px)/1.25 var(--author-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+body.author-document :is(.author-lead, .author-story-panel p,
+  .author-questions-intro, .author-question h4) {
+  -webkit-hyphens: none;
+  hyphens: none;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+/* The author's voice stays neutral. Only the two doorways use their world face. */
+body.author-document .author-next-world[href$='#world-black-white'] strong {
+  font-family: var(--world-bw-font);
+  font-weight: 400;
+  font-size: clamp(34px, 3.9vw, 60px);
+  line-height: 1.14;
+  letter-spacing: .005em;
+  text-wrap: balance;
+  font-synthesis: none;
+}
+body.author-document .author-next-world[href$='#world-shatserak'] strong {
+  font-family: var(--world-shatserak-font);
+  font-weight: 300;
+  font-size: clamp(42px, 4.5vw, 68px);
+  line-height: 1.1;
+  letter-spacing: .015em;
+  text-transform: none;
+  font-synthesis: none;
+}
+@media (max-width: 700px) {
+  body.author-document .author-story-tabs {
+    grid-template-columns: .8fr 1.25fr 1fr;
+    gap: 8px;
+  }
+  body.author-document .author-story-tab {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 78px;
+    gap: 6px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  body.author-document .author-dream-v84 { margin-top: 28px; padding-top: 22px; }
+  body.author-document .author-dream-v84 blockquote { font-size: 30px; }
+  body.author-document .author-next-world[href$='#world-black-white'] strong {
+    font-size: clamp(32px, 7.9vw, 48px);
+  }
+  body.author-document .author-next-world[href$='#world-shatserak'] strong {
+    font-size: clamp(43px, 10.4vw, 58px);
+  }
+}
+
+/* footer-shared-v82.css?v=82 */
+/* One lower footer, compiled from source/footer-v82/fragment.html on every page. */
+body:is(.cinema.two-worlds,.author-document) .site-footer-v82{
+ display:block;position:relative;z-index:5;isolation:isolate;pointer-events:auto;
+ width:100%;max-width:none;margin:0;padding:0;box-sizing:border-box;
+ border:0;border-top:1px solid #ffffff21;background:#080808;color:#b6b6b1;
+ --footer-ui:'Golos Text',Arial,sans-serif;
+ font:400 14px/1.6 var(--footer-ui);letter-spacing:0;text-align:left;
+}
+body:is(.cinema.two-worlds,.author-document) .site-footer-v82__inner{
+ box-sizing:border-box;width:100%;max-width:1536px;margin:0 auto;padding:30px 5% 64px;
+}
+body:is(.cinema.two-worlds,.author-document) .site-footer-v82__top{
+ display:flex;align-items:center;justify-content:space-between;gap:24px;min-width:0;
+}
+body:is(.cinema.two-worlds,.author-document) .site-footer-v82__wordmark{
+ display:inline-flex;align-items:center;min-height:48px;margin:0;padding:0;
+ color:#e8e8e2;font:400 34px/1 'Cover Condensed','Arial Narrow',Arial,sans-serif;
+ letter-spacing:2px;text-decoration:none;white-space:nowrap;
+}
+body:is(.cinema.two-worlds,.author-document) .site-footer-v82__home{
+ display:inline-flex;align-items:center;gap:24px;min-height:48px;margin:0;padding:0;
+ color:#c9c9c2;font:400 15px/1.5 var(--footer-ui);text-decoration:none;white-space:nowrap;
+}
+body:is(.cinema.two-worlds,.author-document) .site-footer-v82__home>span{font:400 22px/1 var(--footer-ui)}
+body:is(.cinema.two-worlds,.author-document) .site-footer-v82__documents{
+ display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 26px;margin:17px 0 0;padding:0;
+}
+body:is(.cinema.two-worlds,.author-document) .site-footer-v82__documents>button{
+ display:inline-flex;align-items:center;min-height:44px;max-width:100%;margin:0;padding:10px 0;
+ border:0;border-radius:0;background:none;box-shadow:none;color:#b5b5af;
+ font:400 13px/1.6 var(--footer-ui);letter-spacing:0;text-align:left;cursor:pointer;
+ text-transform:none;text-decoration:none;text-underline-offset:5px;
+}
+body:is(.cinema.two-worlds,.author-document) .site-footer-v82__fineprint{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:12px 28px;
+ margin:22px 0 0;padding:0;
+}
+body:is(.cinema.two-worlds,.author-document) .site-footer-v82__note{
+ min-width:0;max-width:none;width:auto;margin:0;padding:0;
+ color:#92928d;font:400 12px/1.65 var(--footer-ui);letter-spacing:0;text-wrap:pretty;
+}
+body:is(.cinema.two-worlds,.author-document) .site-footer-v82__credit{
+ display:flex;align-items:baseline;justify-content:flex-end;flex-wrap:wrap;gap:3px 6px;
+ min-width:0;width:auto;max-width:none;margin:0;padding:0;
+ color:#92928d;font:400 12px/1.65 var(--footer-ui);letter-spacing:0;text-align:right;
+}
+body:is(.cinema.two-worlds,.author-document) .site-footer-v82__name{color:#c9c9c2;white-space:nowrap}
+body:is(.cinema.two-worlds,.author-document) .site-footer-v82__nowrap{white-space:nowrap}
+body:is(.cinema.two-worlds,.author-document) .site-footer-v82 :is(a,button):hover{color:#f0f0eb}
+body:is(.cinema.two-worlds,.author-document) .site-footer-v82__documents>button:hover{text-decoration:underline}
+body:is(.cinema.two-worlds,.author-document) .site-footer-v82[data-shared-footer] :is(a,button):focus-visible{outline:2px solid #dcdcd5;outline-offset:5px}
+/* Keep the author's contact scene independent of the identical lower footer. */
+body.author-document #author-contact.author-contact{padding:0}
+body.author-document .author-contact-main-v82{padding:85px 7% 64px}
+@media(max-width:760px){
+ body:is(.cinema.two-worlds,.author-document) .site-footer-v82__inner{padding:24px 7% 48px}
+ body:is(.cinema.two-worlds,.author-document) .site-footer-v82__wordmark{font-size:29px;letter-spacing:1.6px}
+ body:is(.cinema.two-worlds,.author-document) .site-footer-v82__home{font-size:14px;gap:14px}
+ body:is(.cinema.two-worlds,.author-document) .site-footer-v82__documents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin-top:16px}
+ body:is(.cinema.two-worlds,.author-document) .site-footer-v82__fineprint{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:20px}
+ body:is(.cinema.two-worlds,.author-document) .site-footer-v82__credit{justify-self:end}
+ body.author-document .author-contact-main-v82{padding:65px 7% 56px}
+}
+
+/* legal-v18.css?v=82 */
+/* V18. Readable, explicitly unfinished document screens. */
+body:is(.cinema.two-worlds,.author-document) #legal-dialog{
+ width:min(720px,calc(100vw - 36px));max-width:none;max-height:calc(100svh - 32px);
+ margin:auto;padding:54px 48px 46px;overflow-y:auto;border:1px solid #777;
+ background:#eeede8;color:#262626;box-shadow:0 25px 100px #0008;
+ font:400 17px/1.7 var(--ui-font,var(--author-ui,'Golos Text',Arial,sans-serif));
+}
+body:is(.cinema.two-worlds,.author-document) #legal-dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
+body:is(.cinema.two-worlds,.author-document) #legal-dialog .dialog-close{
+ position:absolute;top:12px;right:13px;display:grid;place-items:center;width:44px;height:44px;
+ border:0;border-radius:0;padding:0;background:transparent;color:#303030;font:400 30px/1 var(--ui-font,var(--author-ui,'Golos Text',Arial,sans-serif));
+}
+body:is(.cinema.two-worlds,.author-document) #legal-dialog #legal-dialog-title{
+ margin:0 0 26px;padding:0;color:#202020;font:500 34px/1.25 var(--ui-font,var(--author-ui,'Golos Text',Arial,sans-serif));
+ letter-spacing:-.025em;text-transform:none;overflow-wrap:anywhere;
+}
+body:is(.cinema.two-worlds,.author-document) #legal-dialog #legal-document-status{
+ display:inline-block;margin:0 0 24px;padding:6px 11px;border:1px solid #7778;
+ color:#555;font:400 14px/1.55 var(--ui-font,var(--author-ui,'Golos Text',Arial,sans-serif));
+}
+body:is(.cinema.two-worlds,.author-document) #legal-dialog #legal-document-copy{margin:0;color:#333;font:400 18px/1.75 var(--ui-font,var(--author-ui,'Golos Text',Arial,sans-serif))}
+body:is(.cinema.two-worlds,.author-document) #legal-dialog .legal-document-note{margin:26px 0 0;padding-top:22px;border-top:1px solid #3334;color:#666;font:400 15px/1.65 var(--ui-font,var(--author-ui,'Golos Text',Arial,sans-serif))}
+body:is(.cinema.two-worlds,.author-document) #legal-dialog .dialog-close:focus-visible{outline:2px solid #222;outline-offset:0}
+@media(max-width:600px){
+ body:is(.cinema.two-worlds,.author-document) #legal-dialog{width:calc(100vw - 24px);max-height:calc(100svh - 24px);padding:58px 24px 30px}
+ body:is(.cinema.two-worlds,.author-document) #legal-dialog #legal-dialog-title{font-size:28px}
+ body:is(.cinema.two-worlds,.author-document) #legal-dialog #legal-document-copy{font-size:17px;line-height:1.7}
+}
+
+/* arrow-icons-v109.css?v=109 */
+/* Keep existing icon wrappers, circles and hover motion; only the glyph changes. */
+svg.ri-arrow-icon-v109 {
+  display:inline-block;
+  width:1em!important;
+  height:1em!important;
+  flex:none;
+  vertical-align:-.14em;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  pointer-events:none;
+}
+
+/* focus-input-v110.css?v=110 */
+/* These headings receive focus to announce navigation, rather than to accept input. */
+body:is(.cinema.two-worlds,.author-document) :is(h1,h2,h3,h4,h5,h6,[role="heading"])[tabindex="-1"]:focus {
+  outline:none!important;
+  outline-offset:0!important;
+}
+/* Safari can retain :focus-visible after scripted focus during a tap. */
+html[data-ri-focus-input="pointer"] body:is(.cinema.two-worlds,.author-document) :is(a,button,summary,[role="button"],[tabindex]):not(input):not(textarea):not(select):not([contenteditable]):focus {
+  outline:none!important;
+  outline-offset:0!important;
+}
+body:is(.cinema.two-worlds,.author-document) {
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* typography-wrap-v115.css?v=115 */
+/* Desktop verse follows meaning. Narrow columns return to normal text flow. */
+body.cinema.two-worlds[data-world='shatserak'] #story .chapter-description .shat-verse-line-v115{display:block}
+body.cinema.two-worlds[data-world='shatserak'] #story .chapter-description{ text-wrap:pretty }
+body.cinema.two-worlds p,
+body.author-document p{ text-wrap:pretty }
+@media(max-width:600px){
+  body.cinema.two-worlds[data-world='shatserak'] #story .chapter-description{
+    font-size:clamp(26px,7.8vw,34px);line-height:1.28;max-width:100%;text-wrap:pretty;
+  }
+  body.cinema.two-worlds[data-world='shatserak'] #story .chapter-description .shat-verse-line-v115{display:inline-block;max-width:100%;vertical-align:top;white-space:normal;text-wrap:pretty}
+}
+
+/* ri-dry-brush-v02.css */
+@font-face {
+  font-family: 'Ri Dry Brush';
+  src: url("../../assets/fonts-worlds/ri-dry-brush-v02.woff2") format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --world-bw-font: 'Ri Dry Brush', 'Cover Condensed', Arial, sans-serif;
+}
