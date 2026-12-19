@@ -5609,3 +5609,84 @@ body.cinema.two-worlds[data-world] #product-dialog .merch-detail .detail-copy > 
     grid-template-columns:repeat(3,minmax(0,min(29%,110px))); justify-content:center; gap:8px;
   }
 }
+
+/* Keep all header controls within the narrowest phone viewport. */
+@media (max-width:350px) {
+  body.cinema.two-worlds.world-selected .header {padding-inline:10px;gap:4px}
+  body.cinema.two-worlds.world-selected .header .header-actions:has(#ri-account-link) {gap:2px}
+  body.cinema.two-worlds.world-selected .header #world-switch-open .world-switch-arrows-v77 {display:none}
+  body.cinema.two-worlds.world-selected .header #world-switch-name {max-width:64px}
+  body.cinema.two-worlds.world-selected .header #world-switch-open {min-width:56px}
+  body.cinema.two-worlds #contacts #author-resource-links a {font-size:15px;gap:4px}
+  body.cinema.two-worlds #contacts #author-resource-links a > span:first-child {white-space:nowrap}
+}
+
+/* Short phone screens need both entrances within reach under the header. */
+@media (max-width:600px) and (max-height:680px) {
+  body.cinema.two-worlds #home.world-gate {
+    padding-block:88px max(10px,env(safe-area-inset-bottom,0px));
+    --gate-v84-poster-height:max(191px,calc((100svh - 162px - env(safe-area-inset-bottom,0px)) / 2));
+  }
+  body.cinema.two-worlds #home .gate-heading {margin-bottom:12px}
+  body.cinema.two-worlds #home .gate-heading .eyebrow {display:none}
+  body.cinema.two-worlds #home .gate-heading h1 {font-size:30px}
+  body.cinema.two-worlds #home .portal-copy {padding-block:12px 9px}
+  body.cinema.two-worlds #home .portal-copy h2,
+  body.cinema.two-worlds #home .portal-city .portal-copy .has-series-lettering {height:clamp(76px,14svh,95px)}
+  body.cinema.two-worlds #home .portal-bottom {padding-top:6px}
+}
+@media (min-width:520px) and (max-width:1000px) and (max-height:500px) and (orientation:landscape) {
+  body.cinema.two-worlds:not(.world-selected) .header {height:58px;min-height:58px;padding-block:5px}
+  body.cinema.two-worlds #home.world-gate {padding:0;height:auto;min-height:max(320px,100svh)}
+  body.cinema.two-worlds #home .gate-heading {position:absolute;inset:68px 5% auto;margin:0;text-align:center;z-index:4}
+  body.cinema.two-worlds #home .gate-heading .eyebrow,
+  body.cinema.two-worlds #home .portal-description,body.cinema.two-worlds #home .gate-caption {display:none}
+  body.cinema.two-worlds #home .gate-heading h1 {font-size:30px;line-height:1.1}
+  body.cinema.two-worlds #home .world-portals {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto;
+    min-height:max(320px,100svh);gap:0;height:auto
+  }
+  body.cinema.two-worlds #home .world-portal,
+  body.cinema.two-worlds #home .world-portal:first-child {min-height:max(320px,100svh);height:auto}
+  body.cinema.two-worlds #home .portal-copy {
+    position:absolute;inset:112px 8% 12px;height:auto;width:auto;min-height:0;padding:0;
+    display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;
+  }
+  body.cinema.two-worlds #home .portal-copy .portal-index {position:static;inset:auto;margin:0;gap:8px;font-size:10px}
+  body.cinema.two-worlds #home .portal-copy .portal-index i {width:20px}
+  body.cinema.two-worlds #home .portal-copy h2,
+  body.cinema.two-worlds #home .portal-city .portal-copy .has-series-lettering {
+    height:clamp(68px,24svh,114px);min-height:0;display:flex;align-items:center;margin:0;padding:0;
+  }
+  body.cinema.two-worlds #home .portal-city .bw-series-wordmark {height:100%;width:auto;max-width:84%;object-fit:contain;object-position:left center}
+  body.cinema.two-worlds #home .portal-fantasy .portal-copy h2 {font-size:clamp(40px,7.8vw,64px);line-height:1.05}
+  body.cinema.two-worlds #home .portal-bottom {display:flex;align-items:center;justify-content:space-between;margin:0;gap:4px;padding-top:5px}
+  body.cinema.two-worlds #home .portal-enter {font-size:12px;min-height:44px;gap:7px;letter-spacing:0}
+  body.cinema.two-worlds #home .portal-enter i {height:38px;width:38px;font-size:20px}
+  body.cinema.two-worlds #home .portal-count {display:block;margin:0;font-size:11px;letter-spacing:0}
+}
+@media (min-width:520px) and (max-width:1000px) and (max-height:500px) and (orientation:landscape) {
+  body.cinema.two-worlds #home .portal-shade {background:linear-gradient(180deg,#0303038a 0%,#03030370 33%,#03030322 60%,#030303b8 100%)}
+  body.cinema.two-worlds #home :is(.portal-index,.portal-bottom,.gate-heading h1) {text-shadow:0 1px 5px #000}
+}
+/* Keep the mobile close control on its own opaque heading during checkout. */
+@media (max-width:700px), (max-width:940px) and (max-height:500px) {
+  #rec6431688801 #ri-tilda-cart.t706__cartwin {
+    --ri-cart-inset:0px;
+    --ri-cart-safe-top:env(safe-area-inset-top,0px);
+    scroll-padding-block:calc(76px + var(--ri-cart-safe-top)) 22px;
+  }
+  #rec6431688801 #ri-tilda-cart .t706__cartwin-content {
+    padding-top:0; padding-bottom:max(20px,env(safe-area-inset-bottom,0px));
+  }
+  #rec6431688801 #ri-tilda-cart .t706__cartwin-top {
+    position:sticky; top:0; z-index:11; box-sizing:border-box;
+    background:var(--ri-cart-surface); padding-block:calc(13px + var(--ri-cart-safe-top)) 13px;
+    min-height:calc(64px + var(--ri-cart-safe-top)); isolation:isolate;
+  }
+  #rec6431688801 #ri-tilda-cart .t706__cartwin-close {
+    top:calc(10px + var(--ri-cart-safe-top));z-index:12
+  }
+  #rec6431688801 #ri-tilda-cart .t706__cartwin-close-wrapper {margin:0;width:44px;min-width:44px}
+  #rec6431688801 #ri-tilda-cart :is(input,textarea,select) {scroll-margin-block:12px}
+}

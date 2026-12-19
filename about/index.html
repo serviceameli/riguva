@@ -37,6 +37,39 @@ body.author-document .author-story-link { text-decoration: underline; text-under
 @media (max-width: 700px) {
   body.author-document.author-tabs-ready-v84 .author-story-panel[hidden] { display: none !important; }
 }
+/* Keep the orders link in the header, as on the two world pages. */
+body.author-document:has(.author-header #ri-author-account) .tlk-userbar .tlk-userbar__user {
+  display:none!important;
+}
+.author-header .ri-author-tools {display:flex;align-items:center;gap:14px;flex:none}
+.author-header .ri-author-tools .author-world-return {white-space:nowrap;gap:10px}
+.author-header #ri-author-account {
+  display:grid;place-items:center;width:44px;height:44px;color:inherit;
+  text-decoration:none;border:0;margin-right:-4px;
+}
+.author-header #ri-author-account:focus-visible {outline:1px solid currentColor;outline-offset:1px}
+.author-header #ri-author-account:hover {opacity:.8}
+#ri-author-account .ri-account-icon {position:relative;display:block;width:19px;height:19px}
+#ri-author-account .ri-account-icon::before,
+#ri-author-account .ri-account-icon::after {
+  position:absolute;left:50%;display:block;box-sizing:border-box;border:1px solid currentColor;
+  content:"";transform:translateX(-50%);
+}
+#ri-author-account .ri-account-icon::before {top:1px;width:8px;height:8px;border-radius:50%}
+#ri-author-account .ri-account-icon::after {bottom:0;width:16px;height:9px;border-bottom:0;border-radius:9px 9px 0 0}
+@media (min-width:701px) and (max-width:900px) {
+  body.author-document .author-header {padding-inline:3%;gap:10px}
+  body.author-document .author-header nav {gap:12px;font-size:14px}
+  body.author-document .author-header .author-wordmark {font-size:31px}
+}
+@media (max-width:900px) {
+  .author-header .ri-author-tools {gap:6px}
+  .author-header .ri-author-tools .author-world-return {gap:6px}
+}
+@media (max-width:360px) {
+  body.author-document .author-header {gap:6px}
+  body.author-document #author-questions-title {font-size:min(48px,14vw)}
+}
 </style>
 </head>
 <body class="author-document">
@@ -44,7 +77,10 @@ body.author-document .author-story-link { text-decoration: underline; text-under
 <header class="author-header">
  <a class="author-wordmark" href="../index.html?v=115#home" aria-label="Ри Гува, к двум мирам">РИ ГУВА</a>
  <nav aria-label="Об авторе"><a href="#author-path">Путь автора</a><a href="#author-podcast">Подкаст</a><a href="#author-questions">Вопросы</a><a href="#author-contact">Контакты</a></nav>
- <a class="author-world-return" href="../index.html?v=115#home">К мирам <span aria-hidden="true"><svg class="ri-arrow-icon-v109" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+ <div class="ri-author-tools">
+  <a class="author-world-return" href="../index.html?v=115#home">К мирам <span aria-hidden="true"><svg class="ri-arrow-icon-v109" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+  <a id="ri-author-account" href="https://riguva.ru/members/orderlist" aria-label="Личный кабинет и мои заказы" title="Личный кабинет"><span class="ri-account-icon" aria-hidden="true"></span></a>
+ </div>
 </header>
 <main>
  <section class="author-hero" aria-labelledby="author-name">
