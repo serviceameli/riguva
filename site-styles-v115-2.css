@@ -5601,3 +5601,11 @@ body.cinema.two-worlds[data-world] #merch #merch-grid > .merch-shelf-card-v91 > 
   body.cinema.two-worlds[data-world] #books #book-grid .book-shelf-info-v93:has(.ri-tilda-offers:not([hidden]) > .ri-tilda-offer:only-child [data-ri-tilda-buy]) > .book-formats-v98 {margin-bottom:0}
   body.cinema.two-worlds[data-world] #merch #merch-grid > .merch-shelf-card-v91:has(.ri-tilda-offers:not([hidden]) > .ri-tilda-offer:only-child [data-ri-tilda-buy]) > .product-buy:has(.add-button[data-product]) {margin-top:-4px}
 }
+
+/* Match the merchandise detail view when the catalog has no specs or three views. */
+body.cinema.two-worlds[data-world] #product-dialog .merch-detail .detail-copy > .detail-specs:empty {display:none}
+@media (max-width:600px) {
+  body.cinema.two-worlds[data-world] #product-dialog .merch-detail .detail-gallery .gallery-thumbs:has(> .gallery-thumb:nth-child(3):last-child) {
+    grid-template-columns:repeat(3,minmax(0,min(29%,110px))); justify-content:center; gap:8px;
+  }
+}
