@@ -111,5 +111,50 @@
     return () => cancelAnimationFrame(frame);
   }
 
-  window.HarstokCurl = {play};
+  // A single visible leaf folds over itself, exposing the next page underneath.
+  // Keep the printed face flat. Only the reverse and its shadows move.
+  function single({sheet, front, pager, width, height, direction, onFinish}) {
+    sheet.className = 'single-turn' + (direction < 0 ? ' backwards' : '');
+    sheet.innerHTML = '<div class="fold-clip"><div class="fold-print"></div><div class="fold-paper"></div></div><div class="fold-light"></div>';
+    const clip = sheet.firstElementChild;
+    const paper = clip.lastElementChild;
+    const light = sheet.lastElementChild;
+    clip.firstElementChild.append(front, pager);
+    const skew = Math.min(.32 * width, .24 * height);
+    let frame, position = 0;
+
+    function seek(progress) {
+      position = clamp(progress, 0, 1);
+      const bend = Math.sin(Math.PI * position);
+      const top = (width + skew) * (1 - position);
+      const slope = skew / height * (1 + .26 * bend);
+      // Reflect around x + slope*y = top. Foreshorten the lifted part as it rolls.
+      const k = (1.72 - .22 * bend) / (1 + slope * slope);
+      clip.style.clipPath = `polygon(0 0,${top}px 0,${top - slope * height}px 100%,0 100%)`;
+      paper.style.transform = `matrix(${1-k},${-k*slope},${-k*slope},${1-k*slope*slope},${k*top},${k*top*slope})`;
+      light.style.transform = `translateX(${top}px) rotate(${Math.atan(slope)}rad) scaleX(${.38 + .62 * bend})`;
+      light.style.opacity = Math.min(1, position * 12, (1 - position) * 9);
+    }
+
+    function settle(complete, automatic = false) {
+      cancelAnimationFrame(frame);
+      const from = position;
+      const to = complete ? 1 : 0;
+      const ms = automatic ? 570 : 125 + 280 * Math.abs(to - from);
+      let start;
+      function tick(now) {
+        start ??= now;
+        const t = Math.min(1, (now - start) / ms);
+        const eased = automatic ? smooth(t) : 1 - (1 - t) ** 2;
+        seek(from + (to - from) * eased);
+        if (t < 1) frame = requestAnimationFrame(tick);
+        else onFinish();
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    seek(0);
+    return {seek, settle, cancel:() => cancelAnimationFrame(frame)};
+  }
+
+  window.HarstokCurl = {play, single};
 })();

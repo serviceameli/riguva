@@ -418,6 +418,30 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #dddc
 }
 .book[data-motion=off] :is(.spread,.lid){transition:none}
 .reader-find,.reader-back,.leaf-count{display:none}
+.single-turn,.fold-clip,.fold-print,.fold-print>.folio,.fold-paper{
+  position:absolute;inset:0;pointer-events:none;
+}
+.single-turn{z-index:3;overflow:hidden;border-radius:4px 6px 6px 4px}
+.single-turn.backwards,.single-turn.backwards .fold-print{transform:scaleX(-1)}
+.fold-clip{will-change:clip-path}
+.fold-print{isolation:isolate}
+.fold-paper{
+  transform-origin:0 0;will-change:transform;
+  background:linear-gradient(100deg,#72502930,#ffeac627 84%,#ffedc540),
+    url("paper.svg") center / 105% 105% no-repeat #d6c7a6;
+  box-shadow:2px 4px 19px #29170685,0 0 2px #241a0bbc;
+}
+.fold-paper::after{
+  content:'';position:absolute;inset:27% 22%;background:var(--harstok-crest) center / contain no-repeat;
+  opacity:.085;mix-blend-mode:multiply
+}
+.fold-light{
+  position:absolute;top:-25%;left:-30%;height:150%;width:60%;
+  transform-origin:50% 16.66667%;will-change:transform,opacity;
+  background:linear-gradient(90deg,transparent,#a3783a18 18%,#ffefc850 38%,#ffffef87 45%,#7857294a 49.7%,
+    #40220da3 50%,#29160477 52%,#3a210d41 63%,#31190512 82%,transparent);
+}
+.single-turn *{pointer-events:none!important}
 @media(max-width:600px){:host{--site-header:76px}}
 @media(width < 700px),(max-width:960px) and (max-height:500px){
   .harstok-scene{
@@ -466,7 +490,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #dddc
   .folio-right .leaf-inner{height:100%;overflow:auto}
   .probe .folio-right .leaf-inner{overflow:hidden}
   .pager{height:var(--pad-bottom);align-items:center}
-  .pager button{height:100%;width:62px}
+  .pager button{height:100%;width:62px;touch-action:pan-y pinch-zoom}
   .pager button::before,.pager button:is(:hover,:focus-visible)::before{width:51px;height:45px}
   .pager button::after{margin:0 8px 5px}
   .leaf-count{position:absolute;inset-inline:18%;display:flex;align-items:center;justify-content:center;gap:14px;color:#56452e;font:400 17px/1 Georgia,serif;font-variant-numeric:tabular-nums}
