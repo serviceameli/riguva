@@ -10,6 +10,7 @@
   --ui:var(--ui-font,'Golos Text',Arial,sans-serif);
   --display:var(--world-shatserak-font,'Ri Medieval V9',Georgia,serif);
   --harstok-crest:url("endpaper-shatserak.webp");
+  --book-loupe:url("portrait-loupe.svg");
   --pad-inline:clamp(24px,3.2vw,52px);
   --pad-block:clamp(18px,3.25svh,34px);
   --pad-bottom:58px;
@@ -57,7 +58,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #dddc
 }
 .filters button:hover,.filters button[aria-pressed=true],.shut:hover{color:#f6e4b7;border-bottom-color:#ad9365}
 .shut{justify-self:end}
-.search svg{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.search::before,.reader-find::before{
+  content:'';width:23px;height:23px;flex:none;
+  background:var(--book-loupe) center / contain no-repeat;
+  filter:drop-shadow(0 1px 1px #140e08da)
+}
 .search{display:flex;align-items:center;gap:7px;min-height:32px;border-bottom:1px solid #a18e6977;color:#dfd1b5}
 .search:focus-within{border-color:#e6cfa2}
 .search input{background:none;border:0;color:inherit;flex:1;width:100%;min-width:0;padding:7px 0;font:400 13px/1.25 var(--ui)}
@@ -468,7 +473,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #dddc
   .controls .reader-back{display:flex;align-items:center;flex:0 0 42px;height:44px;padding:0;border:none;background:none;color:inherit;font:22px/1 Georgia,serif}
   .search,.shut span,.searching .reader-find,.searching .filters{display:none}
   .reader-find,.shut{display:grid;place-items:center;width:42px;height:44px;padding:0;background:none;border:0;color:inherit}
-  .reader-find svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+  .reader-find::before{width:27px;height:27px}
   .shut::before,.shut::after{content:'';grid-area:1/1;width:21px;height:1.5px;transform:rotate(45deg);background:currentColor}
   .shut::after{transform:rotate(-45deg)}
   .searching .search{display:flex;flex:1;min-width:0;margin-right:10px}
@@ -519,7 +524,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #dddc
   .hero-art::after{
     content:'';display:grid;place-items:center;position:absolute;right:5px;bottom:5px;
     width:clamp(29px,8.5vw,35px);aspect-ratio:1;
-    background:url("portrait-loupe.svg") center / contain no-repeat;
+    background:var(--book-loupe) center / contain no-repeat;
     filter:drop-shadow(0 1px 1px #140e08da)
   }
   .hero-title{overflow-wrap:anywhere;text-wrap:balance}

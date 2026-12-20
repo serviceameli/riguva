@@ -184,6 +184,16 @@
       reviewed ? 'photo-leaf profile-photo-leaf' : 'photo-leaf'
     );
   }
+  // Browsers do not try the other srcset candidate after a loading error.
+  book.addEventListener('error', ({target: img}) => {
+    if (!img.matches('img[data-large-src]') || !img.srcset) return;
+    const failed = img.currentSrc || img.src;
+    const alternate = failed === img.src ? img.dataset.largeSrc : img.src;
+    img.removeAttribute('srcset');
+    img.removeAttribute('sizes');
+    img.src = alternate;
+  }, true);
+
   function characterPortrait({name, portrait, image}) {
     const root = portrait ? characterArtRoot : portraitRoot;
     const [smallWidth, largeWidth] = portrait ? [480, 800] : [640, 1024];
@@ -191,7 +201,7 @@
     const small = new URL(`${asset}-${smallWidth}.webp`, root);
     const large = new URL(`${asset}-${largeWidth}.webp`, root);
     const depiction = portrait ? 'Портрет цветным карандашом.' : 'Иллюстрация для сайта.';
-    return `<figure class="portrait"><img class="portrait-art" sizes="${portraitSizes}" srcset="${small} ${smallWidth}w, ${large} ${largeWidth}w" src="${small}" width="${largeWidth}" height="${largeWidth * 1.5}" fetchpriority="high" decoding="async" alt="${safe(name)}. ${depiction}"></figure>`;
+    return `<figure class="portrait"><img class="portrait-art" sizes="${portraitSizes}" srcset="${small} ${smallWidth}w, ${large} ${largeWidth}w" src="${small}" data-large-src="${large}" width="${largeWidth}" height="${largeWidth * 1.5}" fetchpriority="high" decoding="async" alt="${safe(name)}. ${depiction}"></figure>`;
   }
 
   function reviewedDescription(paragraphs, note) {
@@ -207,7 +217,7 @@
       if (measuring) return `<figure class="profile-figure"><span class="profile-figure-placeholder"></span><figcaption>${safe(caption)}</figcaption></figure>`;
       const small = new URL(`${image}-180.webp`, characterArtRoot);
       const large = new URL(`${image}-360.webp`, characterArtRoot);
-      return `<figure class="profile-figure"><img src="${small}" srcset="${small} 180w, ${large} 360w" sizes="auto, 120px" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${safe(name)}, ${safe(caption.toLocaleLowerCase('ru'))}, в полный рост"><figcaption>${safe(caption)}</figcaption></figure>`;
+      return `<figure class="profile-figure"><img src="${small}" data-large-src="${large}" srcset="${small} 180w, ${large} 360w" sizes="auto, 120px" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${safe(name)}, ${safe(caption.toLocaleLowerCase('ru'))}, в полный рост"><figcaption>${safe(caption)}</figcaption></figure>`;
     }).join('')}</div>`;
   }
   function fitsProfile(markup, classes = '') {
