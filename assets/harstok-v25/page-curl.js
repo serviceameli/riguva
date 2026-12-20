@@ -140,7 +140,8 @@
       cancelAnimationFrame(frame);
       const from = position;
       const to = complete ? 1 : 0;
-      const ms = automatic ? 570 : 125 + 280 * Math.abs(to - from);
+      // Give the fold more time to cross the page, but keep cancelled swipes snappy.
+      const ms = automatic ? 720 : 125 + (complete ? 400 : 280) * Math.abs(to - from);
       let start;
       function tick(now) {
         start ??= now;
