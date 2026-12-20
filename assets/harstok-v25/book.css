@@ -517,8 +517,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #dddc
   .hero-art .portrait{padding:0;pointer-events:none}
   .hero-art img{position:absolute;inset:0;object-fit:cover;object-position:center top}
   .hero-art::after{
-    content:'+';display:grid;place-items:center;position:absolute;right:5px;bottom:5px;
-    width:26px;height:26px;color:#fff1d3;text-shadow:0 1px 4px #130f09,0 0 5px #130f09;font:400 23px/1 var(--ui)
+    content:'';display:grid;place-items:center;position:absolute;right:5px;bottom:5px;
+    width:clamp(29px,8.5vw,35px);aspect-ratio:1;
+    background:url("portrait-loupe.svg") center / contain no-repeat;
+    filter:drop-shadow(0 1px 1px #140e08da)
   }
   .hero-title{overflow-wrap:anywhere;text-wrap:balance}
   .mobile-profile .hero-title h1,.spread[data-view=profile] .hero-title h1{
@@ -549,7 +551,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #dddc
   .bio-block .profile-figure :is(img,.profile-figure-placeholder){flex:1;height:0;width:100%;object-fit:contain}
   .portrait-open .hero-art{position:absolute;inset:0 0 var(--pad-bottom);z-index:2;cursor:zoom-out}
   .portrait-open .hero-art img{object-fit:contain;object-position:center}
-  .portrait-open .hero-art::after{content:'×';width:40px;height:40px}
+  .portrait-open .hero-art::after{
+    content:'×';width:40px;height:40px;background:none;filter:none;
+    color:#fff1d3;text-shadow:0 1px 4px #130f09,0 0 5px #130f09;font:400 23px/1 var(--ui)
+  }
   .portrait-open :is(.hero-title,.bio-block){visibility:hidden}
 }
 @media(max-width:359px){

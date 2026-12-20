@@ -136,17 +136,18 @@
       light.style.opacity = Math.min(1, position * 12, (1 - position) * 9);
     }
 
-    function settle(complete, automatic = false) {
+    function settle(complete) {
       cancelAnimationFrame(frame);
       const from = position;
       const to = complete ? 1 : 0;
-      // Give the fold more time to cross the page, but keep cancelled swipes snappy.
-      const ms = automatic ? 720 : 125 + (complete ? 520 : 280) * Math.abs(to - from);
+      if (from === to) return onFinish();
+      // Taps and released swipes share the same timing from the current fold.
+      const ms = complete ? 720 : 125 + 280 * from;
       let start;
       function tick(now) {
         start ??= now;
         const t = Math.min(1, (now - start) / ms);
-        const eased = automatic ? smooth(t) : 1 - (1 - t) ** 2;
+        const eased = complete ? smooth(t) : 1 - (1 - t) ** 2;
         seek(from + (to - from) * eased);
         if (t < 1) frame = requestAnimationFrame(tick);
         else onFinish();

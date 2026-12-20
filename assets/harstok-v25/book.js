@@ -487,7 +487,7 @@
           };
         } else {
           alignReader();
-          curl.settle(true, true);
+          curl.settle(true);
         }
         return turning;
       }
