@@ -24,7 +24,12 @@ function lines(markup) {
       n.before('\n'); n.after('\n');
     });
     for (const line of row.textContent.split(/\r?\n/)) {
-      const text = line.replace(/\s+/g,' ').trim();
+      // Public seller contacts only. Preserve the customer's delivery fields.
+      let text = line.replace(/\s+/g,' ').trim();
+      if (/^(?:Тел\.|Телефон)\s*:\s*(?:\+7|8)[\d ()-]{10,20}\.?$/i.test(text)) continue;
+      if (/^1\.1\.\s*Продавец\s*:/i.test(text)) {
+        text = text.replace(/,\s*тел(?:\.|ефон)\s*:\s*(?:\+7|8)[\d ()-]{10,20}\.?$/i,'.');
+      }
       if (text) values.push(text);
     }
   }
@@ -120,4 +125,3 @@ export async function render(container,key) {
     modal.removeEventListener('close',stop);
   }
 }
-
