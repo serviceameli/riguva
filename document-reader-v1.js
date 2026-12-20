@@ -11,7 +11,7 @@ const labels = {
 const heading = /^(?:\d+\.\s+|Реквизиты продавца|Контактные данные оператора)/i;
 const origin = location.hostname === 'serviceameli.github.io' ? 'https://riguva.ru' : location.origin;
 
-function lines(markup) {
+function lines(markup,path) {
   const template = document.createElement('template');
   template.innerHTML = markup;
   const values = [];
@@ -30,6 +30,10 @@ function lines(markup) {
       if (/^1\.1\.\s*Продавец\s*:/i.test(text)) {
         text = text.replace(/,\s*тел(?:\.|ефон)\s*:\s*(?:\+7|8)[\d ()-]{10,20}\.?$/i,'.');
       }
+      // Keep the refund instructions consistent with the published contact section.
+      if (path === '/return' && /^5\.1\.\s+Для оформления возврата/i.test(text)) {
+        text = text.replace(/(на email\s+)[\w.+-]+@mail\.ru\b/i,'$1info@riguva.ru');
+      }
       if (text) values.push(text);
     }
   }
@@ -40,7 +44,7 @@ function lines(markup) {
 async function read(path,signal) {
   const response = await fetch(origin + path,{signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
   if (!response.ok || new URL(response.url).pathname.replace(/\/$/,'') !== path) throw new Error('Страница недоступна');
-  return lines(await response.text());
+  return lines(await response.text(),path);
 }
 
 function section(rows,pattern) {
@@ -65,14 +69,15 @@ function link(href,text) {
 
 function paragraph(value) {
   const p = document.createElement(heading.test(value) ? 'h3' : 'p');
-  const refs = /[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:https?:\/\/)?riguva\.ru(?:\/(?:privacy|offer|return|consent))?|Политик(?:ой|е) обработки персональных данных|публичной оферт(?:ы|е)|«Возврат»/gi;
+  const refs = /https:\/\/t\.me\/riguva\?direct\b|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:https?:\/\/)?riguva\.ru(?:\/(?:privacy|offer|return|consent))?|Политик(?:ой|е) обработки персональных данных|публичной оферт(?:ы|е)|«Возврат»/gi;
   let offset = 0;
   for (const m of value.matchAll(refs)) {
     const text=m[0];
-    const href=text.includes('@') ? 'mailto:'+text :
+    const direct = text === 'https://t.me/riguva?direct';
+    const href=direct ? text : text.includes('@') ? 'mailto:'+text :
       /riguva\.ru/i.test(text) ? 'https://'+text.replace(/^https?:\/\//i,'') :
       origin+(/^политик/i.test(text) ? '/privacy' : /^публичн/i.test(text) ? '/offer' : '/return');
-    p.append(value.slice(offset,m.index),link(href,text)); offset=m.index+text.length;
+    p.append(value.slice(offset,m.index),link(href,direct ? 'Написать в Telegram' : text)); offset=m.index+text.length;
   }
   p.append(value.slice(offset));
   return p;
