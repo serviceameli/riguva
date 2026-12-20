@@ -71,6 +71,84 @@ body.author-document:has(.author-header #ri-author-account) .tlk-userbar .tlk-us
   body.author-document #author-questions-title {font-size:min(48px,14vw)}
 }
 </style>
+<style id="ri-documents-v1">
+/* Document reader and borderless close controls. Keep hit areas and keyboard focus. */
+body:is(.cinema.two-worlds,.author-document) dialog :is(.dialog-close,.photo-close,.chapter-reader-close,.drop-close),
+body.cinema.two-worlds #rec6431688801 :is(.t706__cartwin-close-wrapper,.t706__cartwin-close,.t706__product-fullclose-wrapper),
+body.cinema.two-worlds .t-popup :is(.t-popup__close,.t-popup__close-wrapper){
+  border:0!important;box-shadow:none!important;background-color:transparent!important
+}
+/* A line instead of rectangular focus rings in the two worlds, cart and /about. */
+@media (forced-colors: none) {
+  body:is(.cinema.two-worlds,.author-document) :is(a,button,summary,[role=button],[tabindex="0"]):focus-visible{
+    outline:none!important;
+    box-shadow:0 2px 0 currentColor!important
+  }
+  body:is(.cinema.two-worlds,.author-document) :is(input,textarea,select):focus{
+    outline:none!important
+  }
+  body:is(.cinema.two-worlds,.author-document) :is(input:not([type=search]),textarea,select):focus-visible{
+    box-shadow:inset 0 -2px currentColor!important
+  }
+  body:is(.cinema.two-worlds,.author-document) :is(.archive-search,.author-search,.qa-search,.search-field,.memo-search):focus-within{
+    outline:none!important;
+    border-bottom-color:currentColor!important;
+    box-shadow:0 1px 0 currentColor!important
+  }
+  body:is(.cinema.two-worlds,.author-document) input[type=search]:is(:hover,:focus){
+    outline:none!important;box-shadow:none!important
+  }
+  body.cinema.two-worlds :is(.world-portal:focus-visible .portal-bottom,.light-cord:focus-visible .cord-grip,#bw-light-cord:focus-visible .bw-cord-grip){
+    outline:none!important;box-shadow:0 2px 0 currentColor!important
+  }
+  body.cinema.two-worlds #rec6431688801 .t-input-phonemask__wrap:focus-within{
+    outline:none!important;box-shadow:0 2px 0 var(--ri-cart-action)!important
+  }
+  body.cinema.two-worlds :is(#rec6431688801,#ri-tilda-cart) :is(.searchbox-list-item,.t706__product-minus,.t706__product-plus,.t706__product-del):focus-visible{
+    outline:none!important;box-shadow:0 2px 0 currentColor!important
+  }
+  body:is(.cinema.two-worlds,.author-document) dialog :is(.dialog-close,.photo-close,.chapter-reader-close,.drop-close):focus-visible,
+  body.cinema.two-worlds #rec6431688801 .t706__cartwin-close-wrapper:focus-visible{
+    outline:none!important;box-shadow:inset 0 -2px currentColor!important
+  }
+  body.cinema.two-worlds #product-dialog .dialog-close{
+    text-shadow:0 0 4px var(--ri-cross-halo,#edece6)
+  }
+  body.cinema.two-worlds[data-world="shatserak"] #product-dialog{--ri-cross-halo:#101010}
+}
+body:is(.cinema.two-worlds,.author-document) #legal-dialog.ri-reader{
+  padding:0;overflow:hidden;max-height:calc(100svh - 24px);width:min(720px,100vw - 24px);
+  box-sizing:border-box;overscroll-behavior:contain
+}
+#legal-dialog.ri-reader[open]{display:flex;flex-direction:column}
+body:is(.cinema.two-worlds,.author-document) #legal-dialog.ri-reader .dialog-close{
+  top:6px;right:6px;z-index:3;width:44px;height:44px
+}
+body:is(.cinema.two-worlds,.author-document) #legal-dialog.ri-reader #legal-dialog-title{
+  margin:0;padding:22px 58px 18px 32px;flex:none;
+  font-size:clamp(21px,3.4vw,28px);line-height:1.2;border-bottom:1px solid #26262626
+}
+#legal-dialog.ri-reader .ri-reading-area{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;padding:22px 32px 28px;overflow-wrap:anywhere}
+#legal-dialog.ri-reader .ri-reading-area :is(p,h3,a){
+ font:400 16px/1.55 var(--ui-font,var(--author-ui,'Golos Text',Arial,sans-serif));
+ color:#282826;letter-spacing:normal;text-transform:none;text-align:left;margin:0 0 13px;
+}
+#legal-dialog.ri-reader .ri-reading-area h3{font-size:19px;font-weight:600;line-height:1.35;margin-top:25px}
+#legal-dialog.ri-reader .ri-reading-area h3:first-child{margin-top:0}
+#legal-dialog.ri-reader .ri-reading-area a{font-size:inherit;color:inherit!important;text-decoration:underline!important;text-underline-offset:3px}
+#legal-dialog.ri-reader .ri-reading-area a.ri-full-document{display:inline-flex;align-items:center;min-height:44px;margin:0;font-size:14px}
+#legal-dialog.ri-reader .ri-reading-area section+section{margin-top:14px;padding-top:22px;border-top:1px solid #28282630}
+#legal-dialog.ri-reader [hidden]{display:none!important}
+#legal-dialog.ri-reader #legal-document-copy{padding:22px 28px}
+@media(max-width:600px),(max-height:530px){
+ body:is(.cinema.two-worlds,.author-document) #legal-dialog.ri-reader #legal-dialog-title{padding:17px 50px 14px 18px;font-size:20px}
+ #legal-dialog.ri-reader .ri-reading-area{padding:16px 18px 22px}
+ #legal-dialog.ri-reader .ri-reading-area h3{font-size:17px}
+}
+@media(max-height:440px){
+ body:is(.cinema.two-worlds,.author-document) #legal-dialog.ri-reader #legal-dialog-title{font-size:17px;padding-block:12px}
+}
+</style>
 </head>
 <body class="author-document">
 <a class="author-skip" href="#author-path">Перейти к истории</a>
@@ -180,13 +258,13 @@ body.author-document:has(.author-header #ri-author-account) .tlk-userbar .tlk-us
    <a class="site-footer-v82__wordmark" href="../index.html?v=115#home" data-worlds-home aria-label="Ри Гува, к двум мирам">РИ ГУВА</a>
    <a class="site-footer-v82__home" href="../index.html?v=115#home" data-worlds-home>К двум мирам <span aria-hidden="true"><svg class="ri-arrow-icon-v109" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></span></a>
   </div>
-  <nav class="site-footer-v82__documents" aria-label="Документы">
+  <nav class="site-footer-v82__documents" aria-label="Документы" onclick="const trigger=event.target.closest('[data-legal-open]'); if(!trigger)return; const key=trigger.dataset.legalOpen; const box=document.getElementById('ri-document'); document.getElementById('legal-document-copy').hidden=true;box.hidden=false;const view=document.createElement('div'); const backup=document.createElement('a'); backup.href='https://riguva.ru/'+({cookies:'privacy',delivery:'return'}[key]||key); backup.target='_blank';backup.rel='noopener';backup.className='ri-full-document'; backup.textContent='Открыть документ на сайте'; const note=document.createElement('p'); note.textContent='Загружаем документ…'; view.append(note,backup);box.replaceChildren(view);box.scrollTop=0; import('https://serviceameli.github.io/riguva/document-reader-v1.js').then(reader=>reader.render(view,key)).catch(()=>{note.textContent='Документ можно открыть по ссылке ниже.'});">
    <button type="button" data-legal-open="offer" aria-haspopup="dialog" aria-controls="legal-dialog">Публичная оферта</button>
    <button type="button" data-legal-open="privacy" aria-haspopup="dialog" aria-controls="legal-dialog">Политика обработки данных</button>
    <button type="button" data-legal-open="consent" aria-haspopup="dialog" aria-controls="legal-dialog">Согласие на обработку данных</button>
    <button type="button" data-legal-open="cookies" aria-haspopup="dialog" aria-controls="legal-dialog">Cookie</button>
    <button type="button" data-legal-open="delivery" aria-haspopup="dialog" aria-controls="legal-dialog">Доставка и возврат</button>
-   <button type="button" data-legal-open="seller" aria-haspopup="dialog" aria-controls="legal-dialog">Реквизиты продавца</button>
+
   </nav>
   <div class="site-footer-v82__fineprint">
    <p class="site-footer-v82__note" id="instagram-note">* Instagram принадлежит Meta Platforms Inc., признанной экстремистской организацией, деятельность которой запрещена <span class="site-footer-v82__nowrap">в&nbsp;РФ.</span></p>
@@ -197,6 +275,11 @@ body.author-document:has(.author-header #ri-author-account) .tlk-userbar .tlk-us
 <!-- shared-footer:v82:end -->
 
 </footer>
-<dialog id="legal-dialog" aria-labelledby="legal-dialog-title" aria-describedby="legal-document-status"><button class="dialog-close" type="button" data-close aria-label="Закрыть документ">×</button><h2 id="legal-dialog-title">Документы</h2><p id="legal-document-status">Документ готовится</p><p id="legal-document-copy"></p><p class="legal-document-note">Заглушка для будущего документа. Условия и реквизиты будут добавлены до запуска соответствующих функций сайта.</p></dialog>
+<dialog id="legal-dialog" class="ri-reader" aria-labelledby="legal-dialog-title">
+    <button class="dialog-close" type="button" data-close aria-label="Закрыть документ">×</button>
+    <h2 id="legal-dialog-title">Документы</h2>
+    <div id="legal-document-copy" hidden></div>
+    <div id="ri-document" class="ri-reading-area" tabindex="0" aria-label="Текст документа" role="region" aria-live="polite"></div>
+  </dialog>
 </body>
 </html>
