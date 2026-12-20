@@ -72,6 +72,13 @@ body.author-document:has(.author-header #ri-author-account) .tlk-userbar .tlk-us
 }
 </style>
 <style id="ri-documents-v1">
+body:is(.cinema.two-worlds,.author-document) .site-footer-v82__credit a.site-footer-v82__name{
+  color:#c9c9c2!important;font:inherit;text-decoration:none;white-space:nowrap;
+  padding-block:6px;margin-block:-6px
+}
+body:is(.cinema.two-worlds,.author-document) .site-footer-v82__credit a.site-footer-v82__name:is(:hover,:focus-visible){
+  color:#f0f0eb!important;text-decoration:underline!important;text-underline-offset:3px
+}
 /* Document reader and borderless close controls. Keep hit areas and keyboard focus. */
 body:is(.cinema.two-worlds,.author-document) dialog :is(.dialog-close,.photo-close,.chapter-reader-close,.drop-close),
 body.cinema.two-worlds #rec6431688801 :is(.t706__cartwin-close-wrapper,.t706__cartwin-close,.t706__product-fullclose-wrapper),
@@ -268,7 +275,7 @@ body:is(.cinema.two-worlds,.author-document) #legal-dialog.ri-reader #legal-dial
   </nav>
   <div class="site-footer-v82__fineprint">
    <p class="site-footer-v82__note" id="instagram-note">* Instagram принадлежит Meta Platforms Inc., признанной экстремистской организацией, деятельность которой запрещена <span class="site-footer-v82__nowrap">в&nbsp;РФ.</span></p>
-   <p class="site-footer-v82__credit">Разработка сайта <span aria-hidden="true">·</span> <span class="site-footer-v82__name">Ирина Мартынова</span></p>
+   <p class="site-footer-v82__credit">Разработка сайта <span aria-hidden="true">·</span> <a class="site-footer-v82__name" href="https://t.me/ameli_aniri" target="_blank" rel="noopener noreferrer">Ирина Мартынова</a></p>
   </div>
  </div>
 </div>
