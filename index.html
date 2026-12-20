@@ -238,7 +238,7 @@ body.cinema.two-worlds[data-world="shatserak"] #bonus .journey-next[data-atmo-wo
 <script defer src="assets/harstok-v25/pagination.js"></script>
 <script defer src="assets/harstok-v25/page-curl.js"></script>
 <script defer src="assets/harstok-v25/character-profiles.js?v=129"></script>
-<script defer src="assets/harstok-v25/book.js?v=132"></script>
+<script defer src="assets/harstok-v25/book.js?v=135"></script>
   <link rel="stylesheet" href="tower-qa-v1.css?v=3">
   <link rel="stylesheet" href="ri-dry-brush-v02.css">
 <style id="ri-documents-v1">
@@ -398,7 +398,7 @@ body:is(.cinema.two-worlds,.author-document) #legal-dialog.ri-reader #legal-dial
 <div class="qa-bonus-entry"><a href="#author-qa">Ри отвечает <span><svg class="ri-arrow-icon-v109" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></div></div>
       <div class="bonus-panel" id="bonus-panel-shatserak" role="group" aria-label="Библиотека героев Шацерака" hidden>
 
-        <harstok-library><template shadowrootmode="open"><link rel="stylesheet" href="assets/harstok-v25/book.css?v=133"><link rel="stylesheet" href="assets/harstok-v25/entrance.css?v=128"><style>
+        <harstok-library><template shadowrootmode="open"><link rel="stylesheet" href="assets/harstok-v25/book.css?v=135"><link rel="stylesheet" href="assets/harstok-v25/entrance.css?v=135"><style>
 @media (forced-colors: none) {
   .harstok-scene :is(button,a,summary):focus-visible {outline:none;box-shadow:0 2px 0 currentColor}
   .harstok-scene .search input:is(:hover,:focus){outline:none;box-shadow:none}
@@ -440,7 +440,7 @@ body:is(.cinema.two-worlds,.author-document) #legal-dialog.ri-reader #legal-dial
               <span class="entry-book-front">
                 <img class="entry-book-art" src="assets/shatserak-v96/cover-texture.webp" width="384" height="576" alt="">
                 <span class="cover-type">
-                  <span class="leather-crest entry-cover-crest"></span>
+                  <span class="leather-crest"></span>
                   <span class="cover-title">Библиотека<br>героев</span>
                 </span>
               </span>
@@ -475,6 +475,7 @@ body:is(.cinema.two-worlds,.author-document) #legal-dialog.ri-reader #legal-dial
       </div>
       <div class="workspace" id="workspace" hidden>
         <nav class="controls" aria-label="Указатель книги">
+          <button type="button" class="reader-back" aria-label="Выйти из поиска" hidden><span aria-hidden="true">←</span></button>
           <div class="filters" role="group" aria-label="Категории указателя">
             <button type="button" data-view="contents" aria-pressed="true">Все</button>
             <button type="button" data-view="character" aria-pressed="false">Персонажи</button>
@@ -486,7 +487,10 @@ body:is(.cinema.two-worlds,.author-document) #legal-dialog.ri-reader #legal-dial
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5"/></svg>
             <input type="search" id="query" placeholder="Поиск по книге" autocomplete="off">
           </label>
-          <button type="button" class="shut" id="close">Закрыть книгу</button>
+          <button type="button" class="reader-find" aria-label="Поиск по книге" aria-controls="query" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>
+          </button>
+          <button type="button" class="shut" id="close" aria-label="Закрыть книгу"><span>Закрыть книгу</span></button>
         </nav>
       </div>
       <div class="book" id="book" data-state="closed">
@@ -496,12 +500,11 @@ body:is(.cinema.two-worlds,.author-document) #legal-dialog.ri-reader #legal-dial
         <div class="page-stack page-stack-right" aria-hidden="true"></div>
         <div class="spread" id="spread" inert aria-hidden="true"></div>
         <div class="lid" id="lid">
-          <button class="cover" id="cover" type="button">
+          <button class="cover" id="cover" type="button" aria-label="Раскрыть книгу «Библиотека героев»">
             <img class="cover-photo" src="assets/shatserak-v96/cover-texture.webp" width="384" height="576" alt="" loading="lazy" decoding="async">
             <span class="cover-type">
               <span class="leather-crest" aria-hidden="true"></span>
               <span class="cover-title">Библиотека<br>героев</span>
-              <span class="cover-action">Раскрыть книгу <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
             </span>
           </button>
           <div class="inner-cover" aria-hidden="true"></div>
@@ -511,6 +514,7 @@ body:is(.cinema.two-worlds,.author-document) #legal-dialog.ri-reader #legal-dial
           <button type="button" class="page-prev" data-turn="-1" aria-disabled="true" aria-label="Предыдущий разворот" title="Предыдущий разворот"></button>
           <button type="button" class="page-next" data-turn="1" aria-disabled="true" aria-label="Следующий разворот" title="Следующий разворот"></button>
           <p class="sr-only" id="page-status" aria-live="polite"></p>
+          <span class="leaf-count" aria-hidden="true"></span>
         </nav>
       </div>
       <p class="under" id="under">Персонажи <span>·</span> Места <span>·</span> Понятия</p>

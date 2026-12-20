@@ -309,17 +309,12 @@
   object-fit:fill;
 }
 .entry-book-front .cover-type{
-  position:absolute;
-  inset:0;
+  /* Lay out the inscription at the reader size and undo the prop's final scale. */
+  width:var(--lid-width,100%);
+  height:var(--lid-height,100%);
+  transform-origin:0 0;
+  transform:scale(calc(1 / var(--entry-zoom-x,1)),calc(1 / var(--entry-zoom-y,1)));
   opacity:0;
-  justify-content:center;
-  gap:calc(var(--entry-height) * .028);
-}
-.entry-book-front .cover-title{font-size:calc(var(--entry-height) * .102)}
-.entry-book-front .entry-cover-crest{
-  --crest-relief:.52px;
-  --crest-glint:#c0ab8bcc;
-  width:24%;
 }
 .entry-book-spine,.entry-book-fore{
   top:0;

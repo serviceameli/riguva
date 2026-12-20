@@ -28,7 +28,10 @@
   const probe = $('#probe');
   const status = $('#page-status');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const twoPage = matchMedia('(min-width: 700px)');
+  const twoPage = matchMedia('(min-width: 700px) and (min-height: 501px), (min-width: 961px)');
+  const back = $('.reader-back');
+  const find = $('.reader-find');
+  const counter = $('.leaf-count');
   const motion = () => !reduced.matches && !(host && document.body.classList.contains('still'));
   const categories = {contents: 'Герои и места', character: 'Персонажи', place: 'Места', term: 'Понятия'};
   const assetRoot = new URL('../', document.currentScript.src);
@@ -67,6 +70,10 @@
   let metrics;
   let cache;
   let turning;
+  let returnIndex;
+  let mobilePages;
+  let readerWidth;
+  let reading = false;
 
   function groupsMarkup(groups) {
     return `<div class="letter-list">${groups.map(([letter, list]) =>
@@ -82,7 +89,7 @@
     const leaf = probe.querySelector('.folio');
     const st = getComputedStyle(leaf);
     const headingHeight = leaf.querySelector('.index-heading').getBoundingClientRect().height;
-    const height = Math.max(100, probe.clientHeight - parseFloat(st.paddingTop) - parseFloat(st.paddingBottom) - headingHeight - 3);
+    const height = Math.max(0, probe.clientHeight - parseFloat(st.paddingTop) - parseFloat(st.paddingBottom) - headingHeight - 3);
     const rowGap = parseFloat(getComputedStyle(leaf.querySelector('dl')).rowGap);
     const letterGap = parseFloat(getComputedStyle(leaf.querySelector('.letter-list')).rowGap);
     const rows = new Map();
@@ -108,12 +115,14 @@
       const list = entries.filter(({id, kind: category, name, description}) =>
         (kind === 'contents' || category === kind) &&
         (!term || normalize(`${name} ${description} ${reviewedProfiles.get(id)?.name || ''}`).includes(term)));
-      const spreads = paginate(list, readMetrics());
+      const pairs = paginate(list, readMetrics());
+      // The two leaves of a desktop spread are separate pages on phones.
+      const spreads = twoPage.matches ? pairs : pairs.flatMap(({left, right}) =>
+        right.length ? [{left}, {left:right}] : [{left}]);
       if (kind === 'contents' && !term) {
-        for (const {id} of portraitEntries) {
-          if (twoPage.matches) spreads.push(...paginateProfile(id));
-          else spreads.push({profile: id});
-        }
+        if (twoPage.matches) {
+          for (const {id} of portraitEntries) spreads.push(...paginateProfile(id));
+        } else spreads.push(...(mobilePages ??= paginateMobileProfiles()));
         probe.replaceChildren();
       }
       cache = {key, count: list.length, spreads};
@@ -126,9 +135,9 @@
     const title = term ? 'Поиск по книге' : categories[kind];
     total = spreads.length;
     if (keepProfile || keepEntry) {
-      const found = spreads.findLastIndex(({profile, start = 0, left, right}) => profile
-        ? profile === keepProfile?.id && start <= keepProfile.start
-        : [...left, ...right].some(([, list]) => list.some((entry) => entry.id === keepEntry)));
+      const found = spreads.findLastIndex(({profile, start = 0, leaf, left, right}) => profile
+        ? profile === keepProfile?.id && start <= keepProfile.start && (keepProfile.start || !leaf || leaf === 1)
+        : [...left, ...(right || [])].some(([, list]) => list.some((entry) => entry.id === keepEntry)));
       if (found >= 0) page = found;
     }
     page = Math.max(0, Math.min(page, total - 1));
@@ -139,8 +148,13 @@
     }
     const {left, right} = current;
     const searchCount = term ? tag(`Найдено: ${count}`) : '';
+    const first = `<div class="index-heading">${heading(title)}${searchCount}</div>${left.length ? groupsMarkup(left) : '<p class="empty">Попробуйте другое имя или название.</p>'}`;
+    if (!twoPage.matches) {
+      spread.innerHTML = folio('right', first);
+      return;
+    }
     spread.innerHTML = frame(
-      `<div class="index-heading">${heading(title)}${searchCount}</div>${left.length ? groupsMarkup(left) : '<p class="empty">Попробуйте другое имя или название.</p>'}`,
+      first,
       right.length
         ? `<div class="index-heading"><p class="display-title">${title}</p></div>${groupsMarkup(right)}`
         : `<div class="blank-page">${ornament}</div>`
@@ -247,10 +261,81 @@
     return parts;
   }
 
-  function drawProfile({profile, part = 'full', start = 0, end, compactRail = false}) {
+  function mobileHeading(id, person, continued, measuring = false) {
+    const entry = entries.find(item => item.id === id);
+    const label = continued ? 'Продолжение' : entry.description;
+    const picture = measuring ? '' : characterPortrait(person);
+    return `<div class="hero-head${continued ? ' continued' : ''}">
+      <button type="button" class="hero-art" aria-label="Портрет целиком" aria-expanded="false">${picture}</button>
+      <div class="hero-title">${person.eyebrow && !continued ? tag(safe(person.eyebrow)) : ''}
+        ${heading(safe(person.name))}<p>${safe(label)}</p></div>
+    </div>`;
+  }
+
+  function mobileBlocks(id, person, measuring = false) {
+    const {name, paragraphs, note, figures} = person;
+    const blocks = [];
+    for (const [i, paragraph] of paragraphs.entries()) {
+      if (paragraph.role === 'heading') continue;
+      const previous = paragraphs[i - 1];
+      if (previous?.role === 'heading') {
+        blocks.push(reviewedDescription([], {heading:previous.text, text:paragraph.text}));
+      } else if (paragraph.role === 'quote') {
+        blocks.push(`<blockquote>${safe(paragraph.text)}</blockquote>`);
+      } else blocks.push(reviewedDescription([paragraph]));
+    }
+    if (note) blocks.push(reviewedDescription([], note));
+    if (figures.length) blocks.push(reviewedFigures(figures, name, measuring));
+    if (id === odiId) {
+      blocks[blocks.length - 1] += `<a class="source-link" href="${portrait}" download="Оди · авторская карточка.jpg">Скачать карточку ↓</a>`;
+    }
+    return blocks.map(block => `<div class="bio-block">${block}</div>`);
+  }
+
+  function paginateMobileProfiles() {
+    // One layout pass for all biographies. The measuring copy contains no image URLs.
+    probe.innerHTML = portraitEntries.map(({id}) => {
+      const person = reviewedProfiles.get(id);
+      return folio('right', mobileHeading(id, person, false, true) + mobileHeading(id, person, true, true)
+        + mobileBlocks(id, person, true).join(''), 'mobile-profile');
+    }).join('');
+    return Array.from(probe.children).flatMap((pageElement, i) => {
+      const profile = portraitEntries[i].id;
+      const inner = pageElement.firstElementChild;
+      const available = inner.getBoundingClientRect().height - 2;
+      const gap = parseFloat(getComputedStyle(inner).rowGap);
+      const [first, next, ...blocks] = Array.from(inner.children, node => node.getBoundingClientRect().height + gap);
+      const pages = [];
+      let start = 0;
+      while (start < blocks.length) {
+        let space = available + gap - (pages.length ? next : first);
+        let end = start;
+        while (end < blocks.length && blocks[end] <= space) space -= blocks[end++];
+        // With a very short viewport the title and portrait get a leaf of their own.
+        if (end === start && pages.length) end++;
+        // Avoid a final page with only a short note if one paragraph can travel with it.
+        if (end === blocks.length - 1 && end > start + 1 && reviewedProfiles.get(profile).note &&
+            !reviewedProfiles.get(profile).figures.length && blocks[end - 1] + blocks[end] <= available + gap - next) end--;
+        pages.push({profile, start, end, leaf:pages.length + 1});
+        start = end;
+      }
+      return pages.map(item => ({...item, leaves:pages.length}));
+    });
+  }
+
+  function drawProfile({profile, part = 'full', start = 0, end, compactRail = false, leaf, leaves}) {
     spread.dataset.view = 'profile';
     spread.dataset.profileId = profile;
     spread.dataset.profileStart = start;
+    if (!twoPage.matches) {
+      const person = reviewedProfiles.get(profile);
+      const blocks = mobileBlocks(profile, person);
+      const body = blocks.slice(start, end).join('');
+      spread.innerHTML = folio('right', mobileHeading(profile, person, leaf > 1) + body, 'mobile-profile');
+      spread.dataset.leaf = leaf;
+      spread.dataset.leaves = leaves;
+      return;
+    }
     if (profile === odiId) {
       spread.innerHTML = odi(part);
       if (part !== 'full') spread.dataset.compact = '';
@@ -285,17 +370,20 @@
   function draw({focus = false, keepEntry, keepProfile, holdStacks = false} = {}) {
     const focusedTurn = pager.contains(dom.activeElement) ? dom.activeElement : null;
     const term = normalize(query.value).trim();
+    spread.classList.remove('portrait-open');
     spread.dataset.view = term ? 'search' : view;
     delete spread.dataset.compact;
     delete spread.dataset.profileId;
     delete spread.dataset.profileStart;
+    delete spread.dataset.leaf;
+    delete spread.dataset.leaves;
     drawIndex(view, term, keepEntry, keepProfile);
     const wear = ['handled', 'crease', 'stained', ''];
     for (const [side, leaf] of Array.from(spread.children).entries()) {
       const number = 2 * page + side;
       const marks = wear[(3 * page + side) % wear.length];
       if (marks) leaf.dataset.wear = marks;
-      if (number && (view === 'contents' && !term)) {
+      if (twoPage.matches && number && (view === 'contents' && !term)) {
         const folioNumber = document.createElement('span');
         folioNumber.className = 'folio-number';
         folioNumber.textContent = number;
@@ -303,11 +391,28 @@
         leaf.append(folioNumber);
       }
     }
-    status.textContent = `Разворот ${page + 1} из ${total}`;
+    const inProfile = Boolean(spread.dataset.profileId);
+    if (!inProfile) returnIndex = null;
+    const searching = !twoPage.matches && !inProfile && (query.value || dom.activeElement === query);
+    workspace.classList.toggle('searching', Boolean(searching));
+    find.setAttribute('aria-expanded', String(Boolean(searching)));
+    back.hidden = !searching;
+    counter.textContent = inProfile && Number(spread.dataset.leaves) > 1
+      ? `${spread.dataset.leaf} из ${spread.dataset.leaves}`
+      : `${page + 1} / ${total}`;
+    const unit = twoPage.matches ? 'Разворот' : 'Страница';
+    status.textContent = `${unit} ${page + 1} из ${total}`;
+    for (const button of pager.querySelectorAll('[data-turn]')) {
+      const prev = button.dataset.turn === '-1';
+      button.title = twoPage.matches ? (prev ? 'Предыдущий разворот' : 'Следующий разворот')
+        : (prev ? 'Предыдущая страница' : 'Следующая страница');
+      button.setAttribute('aria-label', button.title);
+    }
     pager.querySelector('[data-turn="-1"]').setAttribute('aria-disabled', String(page === 0));
     pager.querySelector('[data-turn="1"]').setAttribute('aria-disabled', String(page >= total - 1));
+    const selected = !twoPage.matches && inProfile && returnIndex ? returnIndex.view : view;
     for (const filter of workspace.querySelectorAll('[data-view]')) {
-      filter.setAttribute('aria-pressed', String(filter.dataset.view === view));
+      filter.setAttribute('aria-pressed', String(filter.dataset.view === selected));
     }
     if (!holdStacks) syncPageStacks();
     if (focus || focusedTurn?.getAttribute('aria-disabled') === 'true') {
@@ -330,7 +435,7 @@
     syncPageStacks();
   }
   function alignReader() {
-    if (!host || !twoPage.matches) return;
+    if (!host) return;
     const header = document.querySelector('.header');
     const bounds = book.getBoundingClientRect();
     const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
@@ -339,7 +444,15 @@
       const offset = scene.getBoundingClientRect().top - headerBottom;
       window.scrollBy({top:offset, behavior:'instant'});
     }
+    readerWidth = window.innerWidth;
+    reading = true;
   }
+  // Keep the book in place across rotation, but let readers scroll to other sections.
+  window.addEventListener('scroll', () => {
+    if (!opened || readerWidth !== window.innerWidth) return;
+    const bounds = scene.getBoundingClientRect();
+    reading = bounds.bottom > innerHeight * .7 && bounds.top < innerHeight * .35;
+  }, {passive:true});
   function withTurn(direction, change, focus, {duration, onFinish, render = draw} = {}) {
     stopTurn();
     const animate = twoPage.matches && motion();
@@ -355,10 +468,7 @@
     render({focus, holdStacks: animate && Boolean(width)});
     const current = spread.querySelector(`.folio-${to}`);
     const heightChanged = Math.abs(previousHeight - spread.getBoundingClientRect().height) > 1;
-    if (twoPage.matches) alignReader();
-    else if (book.getBoundingClientRect().top < 0) {
-      book.scrollIntoView({block:'start', behavior:'instant'});
-    }
+    alignReader();
     if (!animate || !width || heightChanged) {
       if (heightChanged) syncPageStacks();
       onFinish?.();
@@ -428,6 +538,7 @@
     clearTimeout(openTimer);
     const returning = book.dataset.state === 'closing';
     opened = false;
+    reading = false;
     book.dataset.state = 'closed';
     before.hidden = false;
     under.hidden = false;
@@ -478,6 +589,7 @@
   }
   function openBook() {
     opened = true;
+    returnIndex = null;
     view = 'contents';
     page = 0;
     total = 1;
@@ -508,6 +620,8 @@
   function alignEntryCover() {
     const source = entryArt.getBoundingClientRect();
     const target = lid.getBoundingClientRect();
+    entryArt.style.setProperty('--lid-width', `${target.width}px`);
+    entryArt.style.setProperty('--lid-height', `${target.height}px`);
     entryArt.style.setProperty('--approach-x', `${target.x + target.width / 2 - source.x - source.width / 2}px`);
     entryArt.style.setProperty('--approach-y', `${target.y + target.height / 2 - source.y - source.height / 2}px`);
     entryArt.style.setProperty('--entry-zoom-x', target.width / source.width);
@@ -548,7 +662,10 @@
   entry.addEventListener('click', () => {
     if (scene.dataset.mode !== 'entrance') return;
     const play = motion();
-    if (play) alignEntryCover();
+    if (play) {
+      alignReader();
+      alignEntryCover();
+    }
     shelf.inert = true;
     entry.setAttribute('aria-expanded', 'true');
     scene.dataset.mode = 'entering';
@@ -566,13 +683,53 @@
   lid.addEventListener('transitionend', (event) => {
     if (event.target === lid && event.propertyName === 'transform') showEndpapers();
   });
+  function togglePortrait() {
+    const expanded = spread.classList.toggle('portrait-open');
+    const art = spread.querySelector('.hero-art');
+    art.setAttribute('aria-expanded', String(expanded));
+    art.setAttribute('aria-label', expanded ? 'Вернуться к тексту' : 'Портрет целиком');
+    for (const el of spread.querySelectorAll('.hero-title,.bio-block')) el.inert = expanded;
+  }
   $('#close').addEventListener('click', close);
+  find.addEventListener('click', () => {
+    clearTimeout(searchTimer);
+    workspace.classList.add('searching');
+    const saved = returnIndex;
+    if (saved) view = saved.view;
+    query.value = saved?.query || '';
+    page = query.value ? saved.page : 0;
+    if (!query.value) query.focus({preventScroll:true});
+    draw({focus:Boolean(query.value), keepEntry:query.value && saved.entry});
+    alignReader();
+  });
+  query.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !twoPage.matches) {
+      event.preventDefault();
+      clearTimeout(searchTimer);
+      query.blur();
+      page = 0;
+      draw({focus:true});
+      alignReader();
+    }
+  });
+  back.addEventListener('click', () => {
+    clearTimeout(searchTimer);
+    query.blur();
+    page = 0;
+    query.value = '';
+    draw({focus:true});
+    alignReader();
+  });
   query.addEventListener('input', () => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => { stopTurn(); page = 0; draw(); }, 75);
   });
   dom.addEventListener('click', (event) => {
     if (!opened || book.dataset.state !== 'open') return;
+    if (event.target.closest('.hero-art')) {
+      togglePortrait();
+      return;
+    }
     const next = event.target.closest('button[data-view], button[data-turn], button[data-profile]');
     if (!next) return;
     if ('turn' in next.dataset) {
@@ -584,6 +741,7 @@
     if ('profile' in next.dataset) {
       const profile = next.dataset.profile;
       if (profile === spread.dataset.profileId) return;
+      returnIndex = {view, page, query:query.value, entry:next.closest('[data-entry]').dataset.entry};
       const index = indexCache('contents', '').spreads.findIndex((item) => item.profile === profile);
       if (index < 0) return;
       withTurn(1, () => {
@@ -597,10 +755,11 @@
     next.focus({preventScroll:true});
     if (destination === view && !page && !query.value) return;
     stopTurn();
+    const saved = !twoPage.matches && destination === returnIndex?.view ? returnIndex : null;
     view = destination;
-    page = 0;
+    page = saved && !saved.query ? saved.page : 0;
     query.value = '';
-    draw();
+    draw({keepEntry:saved?.entry});
   });
   let touchStart;
   spread.addEventListener('pointerdown', (event) => {
@@ -620,7 +779,9 @@
     const focused = dom.activeElement;
     if (host && !focused) return;
     if (event.key === 'Escape') {
-      if (focused === query && query.value) {
+      if (spread.classList.contains('portrait-open')) togglePortrait();
+      else if (workspace.classList.contains('searching')) back.click();
+      else if (focused === query && query.value) {
         clearTimeout(searchTimer);
         query.value = '';
         page = 0;
@@ -638,14 +799,18 @@
   function resize() {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      metrics = cache = null;
+      metrics = cache = mobilePages = null;
       if (!opened || book.dataset.state !== 'open' || !book.clientWidth) return;
       stopTurn();
       const keepProfile = spread.dataset.profileId
         ? {id:spread.dataset.profileId, start:Number(spread.dataset.profileStart)}
         : null;
+      const previewing = spread.classList.contains('portrait-open');
       draw({focus:spread.contains(dom.activeElement), keepEntry:spread.querySelector('[data-entry]')?.dataset.entry, keepProfile});
-      alignReader();
+      if (previewing && spread.querySelector('.hero-art')) togglePortrait();
+      const rotated = readerWidth !== window.innerWidth;
+      readerWidth = window.innerWidth;
+      if (twoPage.matches || (rotated && reading)) alignReader();
     }, 90);
   }
   new ResizeObserver(resize).observe(probe);
