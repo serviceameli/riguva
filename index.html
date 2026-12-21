@@ -83,6 +83,45 @@
     document.head.append(link);
   });
   // The Tilda wrapper executes this bootstrap as well as the pinned site bundle.
+  // The Tilda cart lives outside the GitHub Pages markup and can rebuild its form.
+  function bindCheckoutTerms() {
+    const cart = document.getElementById('rec6431688801');
+    if (!cart || cart.hasAttribute('data-ri-terms-bound')) return;
+    cart.setAttribute('data-ri-terms-bound', '');
+    function termsLink(path, label) {
+      const link = document.createElement('a');
+      link.href = 'https://riguva.ru/' + path;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = label;
+      return link;
+    }
+    function syncTerms() {
+      const submit = cart.querySelector('.t706__cartwin .t-form__inputsbox > .t-form__submit');
+      const notice = cart.querySelector('.ri-checkout-terms');
+      if (!submit) {
+        notice?.remove();
+        return;
+      }
+      if (notice && notice === submit.nextElementSibling) return;
+      const terms = notice || document.createElement('p');
+      if (!notice) {
+        terms.className = 'ri-checkout-terms';
+        terms.append('Оформляя заказ, вы принимаете условия ', termsLink('offer', 'публичной оферты'),
+          ' и подтверждаете ознакомление с ', termsLink('privacy', 'политикой обработки персональных данных'), '.');
+      }
+      submit.after(terms);
+    }
+    syncTerms();
+    new MutationObserver(syncTerms).observe(cart, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindCheckoutTerms, { once: true });
+  } else {
+    bindCheckoutTerms();
+  }
+
+
   // Tilda 3.4 and this page share a pinned bundle. Add the illustrated answer
   // when it loads the archive, before it builds the category and search index.
   if (!('RiQAData' in window)) {
@@ -249,6 +288,35 @@ body:is(.cinema.two-worlds,.author-document) .site-footer-v82__credit a.site-foo
 body:is(.cinema.two-worlds,.author-document) .site-footer-v82__credit a.site-footer-v82__name:is(:hover,:focus-visible){
   color:#f0f0eb!important;text-decoration:underline!important;text-underline-offset:3px
 }
+/* Keep the existing required checkbox and the order notice on the light checkout panel. */
+#rec6431688801 .t706__cartwin .t-form__inputsbox > [data-field-name="pd_consent_v1"] {
+  box-sizing:border-box;width:100%;margin:0;
+  padding:14px var(--ri-cart-panel-inset,16px) 10px;
+  background:var(--ri-cart-paper,#faf9f5);
+}
+#rec6431688801 .t706__cartwin .t-form__inputsbox > .ri-checkout-terms {
+  box-sizing:border-box;width:100%;margin:0;
+  padding:0 var(--ri-cart-panel-inset,16px) 16px;
+  color:var(--ri-cart-muted,#605b53);background:var(--ri-cart-paper,#faf9f5);
+  font:400 13px/1.55 var(--ri-cart-font,Arial,sans-serif);text-align:center;
+  text-wrap:pretty;overflow-wrap:anywhere;
+}
+#rec6431688801 .t706__cartwin :is(.ri-checkout-terms,[data-field-name="pd_consent_v1"]) a {
+  color:var(--ri-cart-ink,#201f1c)!important;
+  text-decoration:underline!important;text-decoration-color:var(--ri-cart-muted,#605b53)!important;
+  text-underline-offset:3px;
+}
+#rec6431688801 .t706__cartwin :is(.ri-checkout-terms,[data-field-name="pd_consent_v1"]) a:hover {
+  text-decoration-color:currentColor!important;
+}
+
+#rec6431688801 .t706__cartwin .t-form__inputsbox > .t-form__submit:has(+ .ri-checkout-terms) {
+  margin-bottom:0;padding-bottom:11px;
+}
+#rec6431688801 .t706__cartwin [data-field-name="pd_consent_v1"] .t-checkbox__control {
+  line-height:1.4;
+}
+
 /* Document reader and borderless close controls. Keep hit areas and keyboard focus. */
 body:is(.cinema.two-worlds,.author-document) dialog :is(.dialog-close,.photo-close,.chapter-reader-close,.drop-close),
 body.cinema.two-worlds #rec6431688801 :is(.t706__cartwin-close-wrapper,.t706__cartwin-close,.t706__product-fullclose-wrapper),
