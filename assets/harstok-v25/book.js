@@ -445,8 +445,59 @@
     active.rest?.remove();
     syncPageStacks();
   }
+  // Pin the whole mobile reader, including its controls and margins. The host
+  // keeps its place in the document while the scene lives in the top layer.
+  const scrollLock = document.createElement('style');
+  scrollLock.textContent = 'html,html body{overflow:hidden!important;overscroll-behavior:none!important}';
+  function blockBackground(event) {
+    if (event.touches.length !== 1 || !event.cancelable) return;
+    const path = event.composedPath();
+    if (path.some(node => node.matches?.('dialog[open]'))) return;
+    const inner = path.find(node => node.matches?.('.leaf-inner'));
+    if (inner && spread.contains(inner) && inner.scrollHeight > inner.clientHeight) return;
+    event.preventDefault();
+  }
+  function pinReader() {
+    if (!host || twoPage.matches || scrollLock.isConnected) return;
+    alignReader();
+    host.setAttribute('data-pinned', '');
+    document.head.append(scrollLock);
+    document.addEventListener('touchmove', blockBackground, {passive:false, capture:true});
+    if (scene.showPopover) {
+      scene.popover = 'manual';
+      scene.showPopover();
+    }
+  }
+  function unpinReader(restore = true) {
+    if (!scrollLock.isConnected) return;
+    document.removeEventListener('touchmove', blockBackground, true);
+    if (scene.matches('[popover]')) {
+      if (scene.matches(':popover-open')) scene.hidePopover();
+      scene.removeAttribute('popover');
+    }
+    host.removeAttribute('data-pinned');
+    scrollLock.remove();
+    if (restore && host.getClientRects().length) alignReader();
+  }
+  function leaveReader() {
+    if (!scrollLock.isConnected) return;
+    clearTimeout(entryTimer);
+    clearTimeout(openTimer);
+    clearTimeout(searchTimer);
+    stopTurn();
+    unpinReader(false);
+    book.dataset.state = 'closed';
+    finishClosing({focus:false});
+  }
+  // The site's menu uses pushState, so route links also need a click handler.
+  document.addEventListener('click', event => {
+    if (event.target.closest?.('a[data-world-section], [data-enter-world], [data-worlds-home], .header .wordmark')) leaveReader();
+  }, true);
+  window.addEventListener('popstate', leaveReader, true);
+  window.addEventListener('hashchange', leaveReader, true);
+  window.addEventListener('ri:atmosphere', leaveReader);
   function alignReader() {
-    if (!host) return;
+    if (!host || scrollLock.isConnected) return;
     const header = document.querySelector('.header');
     const bounds = book.getBoundingClientRect();
     const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
@@ -458,9 +509,9 @@
     readerWidth = window.innerWidth;
     reading = true;
   }
-  // Keep the book in place across rotation, but let readers scroll to other sections.
+  // Track the inline desktop reader across rotation.
   window.addEventListener('scroll', () => {
-    if (!opened || readerWidth !== window.innerWidth) return;
+    if (scrollLock.isConnected || !opened || readerWidth !== window.innerWidth) return;
     const bounds = scene.getBoundingClientRect();
     reading = bounds.bottom > innerHeight * .7 && bounds.top < innerHeight * .35;
   }, {passive:true});
@@ -570,7 +621,7 @@
     delete spread.dataset.profileStart;
     spread.innerHTML = folio('left', '', 'pasted-endpaper') + folio('right', '', 'free-endpaper');
   }
-  function finishClosing() {
+  function finishClosing({focus = true} = {}) {
     clearTimeout(openTimer);
     const returning = book.dataset.state === 'closing';
     opened = false;
@@ -587,14 +638,15 @@
     if (returning) alignEntryCover();
     scene.dataset.mode = returning ? 'returning' : 'entrance';
     if (returning) entryTimer = setTimeout(finishReturn, entryTimeout);
-    else finishReturn();
+    else finishReturn({focus});
   }
-  function finishReturn() {
+  function finishReturn({focus = true} = {}) {
     clearTimeout(entryTimer);
     scene.dataset.mode = 'entrance';
+    unpinReader();
     shelf.inert = false;
     entry.setAttribute('aria-expanded', 'false');
-    entry.focus({preventScroll:true});
+    if (focus) entry.focus({preventScroll:true});
   }
   function close() {
     if (book.dataset.state === 'closing-pages' || book.dataset.state === 'closing') return;
@@ -697,6 +749,7 @@
   });
   entry.addEventListener('click', () => {
     if (scene.dataset.mode !== 'entrance') return;
+    pinReader();
     const play = motion();
     if (play) {
       alignReader();
@@ -802,14 +855,6 @@
     query.value = '';
     draw({keepEntry:saved?.entry});
   });
-  // Keep touches on a single leaf from moving the site. Allow pinch zoom
-  // and native scrolling inside a long entry on short screens.
-  book.addEventListener('touchmove', (event) => {
-    if (twoPage.matches || book.dataset.state !== 'open' || event.touches.length !== 1 || !event.cancelable) return;
-    const inner = event.target.closest('.leaf-inner');
-    if (inner && inner.scrollHeight > inner.clientHeight) return;
-    event.preventDefault();
-  }, {passive:false});
   document.addEventListener('keydown', (event) => {
     if (!opened || (host && !host.getClientRects().length) || document.querySelector('dialog[open]')) return;
     const focused = dom.activeElement;
@@ -851,7 +896,11 @@
     }, 90);
   }
   new ResizeObserver(resize).observe(probe);
-  twoPage.addEventListener('change', resize);
+  twoPage.addEventListener('change', () => {
+    if (twoPage.matches) unpinReader();
+    else if (opened || scene.dataset.mode === 'entering') pinReader();
+    resize();
+  });
   document.fonts.addEventListener('loadingdone', resize);
   // The host site's deferred scene scripts have finished shaping the lake
   // above the book. Place this initial route after those layout changes.

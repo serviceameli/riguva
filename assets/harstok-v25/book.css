@@ -492,6 +492,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #dddc
       url("paper.svg") center / 105% 105% no-repeat #d5c6a8;
   }
   .folio-right::before{content:none}
+  :host([data-pinned]){height:calc(100svh - var(--site-header));height:calc(100dvh - var(--site-header))}
+  :host([data-pinned]) .harstok-scene{
+    position:fixed;inset:var(--site-header) 0 auto;z-index:10;
+    width:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;
+    color:inherit;overscroll-behavior:none;
+  }
+  :host([data-pinned]) .search input{font-size:16px}
   .book[data-state=open] :is(.spread,.pager button){touch-action:pinch-zoom}
   .folio-right .leaf-inner{height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
   .probe .folio-right .leaf-inner{overflow:hidden}
