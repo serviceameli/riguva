@@ -492,10 +492,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #dddc
       url("paper.svg") center / 105% 105% no-repeat #d5c6a8;
   }
   .folio-right::before{content:none}
-  .folio-right .leaf-inner{height:100%;overflow:auto}
+  .book[data-state=open] :is(.spread,.pager button){touch-action:pinch-zoom}
+  .folio-right .leaf-inner{height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
   .probe .folio-right .leaf-inner{overflow:hidden}
   .pager{height:var(--pad-bottom);align-items:center}
-  .pager button{height:100%;width:62px;touch-action:pan-y pinch-zoom}
+  .pager button{height:100%;width:62px}
   .pager button::before,.pager button:is(:hover,:focus-visible)::before{width:51px;height:45px}
   .pager button::after{margin:0 8px 5px}
   .leaf-count{position:absolute;inset-inline:18%;display:flex;align-items:center;justify-content:center;gap:14px;color:#56452e;font:400 17px/1 Georgia,serif;font-variant-numeric:tabular-nums}

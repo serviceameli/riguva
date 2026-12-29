@@ -443,7 +443,6 @@
     active.cancel();
     active.sheet.remove();
     active.rest?.remove();
-    active.restore?.();
     syncPageStacks();
   }
   function alignReader() {
@@ -465,13 +464,13 @@
     const bounds = scene.getBoundingClientRect();
     reading = bounds.bottom > innerHeight * .7 && bounds.top < innerHeight * .35;
   }, {passive:true});
-  function withTurn(direction, change, focus, {duration, onFinish, render = draw, drag = false} = {}) {
+  function withTurn(direction, change, focus, {duration, onFinish, render = draw} = {}) {
     stopTurn();
     if (!twoPage.matches && motion() && book.dataset.state === 'open') {
       const front = spread.querySelector('.folio-right');
       const {width, height} = spread.getBoundingClientRect();
       if (front && width && height) {
-        const previous = {page, returnIndex, zoom:spread.classList.contains('portrait-open')};
+        const wasZoomed = spread.classList.contains('portrait-open');
         const oldPager = pager.cloneNode(true);
         oldPager.removeAttribute('id');
         oldPager.querySelector('[aria-live]')?.remove();
@@ -479,27 +478,17 @@
         sheet.inert = true;
         sheet.setAttribute('aria-hidden', 'true');
         change();
-        render({focus:focus && !drag});
+        render({focus});
         // Reuse the detached leaf, including its loaded portrait, for the printed side.
         const curl = window.HarstokCurl.single({
           sheet, front:visualFace(front, '', false), pager:oldPager, width, height, direction,
           onFinish() { if (turning?.sheet === sheet) stopTurn(); }
         });
-        if (previous.zoom) sheet.classList.add('portrait-open');
-        turning = {sheet, ...curl};
+        if (wasZoomed) sheet.classList.add('portrait-open');
+        turning = {sheet, cancel:curl.cancel};
         book.append(sheet);
-        if (drag) {
-          turning.restore = () => {
-            page = previous.page;
-            returnIndex = previous.returnIndex;
-            draw({focus});
-            if (previous.zoom && spread.querySelector('.hero-art')) togglePortrait();
-          };
-        } else {
-          alignReader();
-          curl.settle(true);
-        }
-        return turning;
+        curl.settle(true);
+        return;
       }
     }
     const animate = twoPage.matches && motion();
@@ -515,7 +504,7 @@
     render({focus, holdStacks: animate && Boolean(width)});
     const current = spread.querySelector(`.folio-${to}`);
     const heightChanged = Math.abs(previousHeight - spread.getBoundingClientRect().height) > 1;
-    alignReader();
+    if (twoPage.matches) alignReader();
     if (!animate || !width || heightChanged) {
       if (heightChanged) syncPageStacks();
       onFinish?.();
@@ -547,11 +536,10 @@
     turning = {sheet, rest, cancel};
     book.append(rest, sheet);
   }
-  function turn(direction, drag = false) {
+  function turn(direction) {
     if (!opened || book.dataset.state !== 'open') return;
-    if (turning?.restore) stopTurn();
     if (page + direction < 0 || page + direction >= total) return;
-    return withTurn(direction, () => { page += direction; }, spread.contains(dom.activeElement), {drag});
+    withTurn(direction, () => { page += direction; }, spread.contains(dom.activeElement));
   }
 
   function finishOpening() {
@@ -814,55 +802,14 @@
     query.value = '';
     draw({keepEntry:saved?.entry});
   });
-  let touchStart;
-  book.addEventListener('pointerdown', (event) => {
-    if (book.dataset.state !== 'open' || !event.isPrimary || event.button !== 0 || event.target.closest('a,input')) return;
-    const corner = event.target.closest('[data-turn]');
-    if (twoPage.matches && event.target.closest('button')) return;
-    if (event.pointerType === 'mouse') {
-      if (!corner || !motion()) return;
-      corner.setPointerCapture(event.pointerId);
-    }
-    touchStart = {x: event.clientX, y: event.clientY, id: event.pointerId};
-  }, {passive: true});
-  book.addEventListener('pointermove', (event) => {
-    const touch = touchStart;
-    if (touch?.id !== event.pointerId || twoPage.matches || !motion()) return;
-    const dx = event.clientX - touch.x;
-    const dy = event.clientY - touch.y;
-    if (!touch.curl) {
-      if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
-      touch.direction = dx < 0 ? 1 : -1;
-      // Keep receiving the swipe when the old leaf leaves the document.
-      if (event.isTrusted) book.setPointerCapture(event.pointerId);
-      touch.width = spread.clientWidth;
-      touch.curl = turn(touch.direction, true);
-      if (!touch.curl) { touchStart = null; return; }
-    }
-    if (touch.curl === turning) touch.curl.seek(-dx * touch.direction / touch.width);
-  }, {passive:true});
-  function releaseTouch(event) {
-    if (touchStart?.id !== event.pointerId) return;
-    if (event.type === 'lostpointercapture' && event.target !== book) return;
-    const touch = touchStart;
-    touchStart = null;
-    const dx = event.clientX - touch.x;
-    const dy = event.clientY - touch.y;
-    const swipe = event.type === 'pointerup' && Math.abs(dx) >= 55 && Math.abs(dx) > 1.35 * Math.abs(dy);
-    if (!touch.curl) {
-      if (swipe) turn(dx < 0 ? 1 : -1);
-    } else if (touch.curl === turning) {
-      const complete = swipe && dx * touch.direction < 0;
-      if (complete) {
-        turning.restore = null;
-        alignReader();
-      }
-      touch.curl.settle(complete);
-    }
-  }
-  book.addEventListener('pointerup', releaseTouch, {passive:true});
-  book.addEventListener('pointercancel', releaseTouch, {passive:true});
-  book.addEventListener('lostpointercapture', releaseTouch, {passive:true});
+  // Keep touches on a single leaf from moving the site. Allow pinch zoom
+  // and native scrolling inside a long entry on short screens.
+  book.addEventListener('touchmove', (event) => {
+    if (twoPage.matches || book.dataset.state !== 'open' || event.touches.length !== 1 || !event.cancelable) return;
+    const inner = event.target.closest('.leaf-inner');
+    if (inner && inner.scrollHeight > inner.clientHeight) return;
+    event.preventDefault();
+  }, {passive:false});
   document.addEventListener('keydown', (event) => {
     if (!opened || (host && !host.getClientRects().length) || document.querySelector('dialog[open]')) return;
     const focused = dom.activeElement;
